@@ -297,6 +297,39 @@
           'Limitations and future work: real-world validation, competition between firms, AI, IoT and digital twins, renewable energy, government regulations, and industrial scaling of autonomation inspection.'
         ]
       },
+      '10.1016/j.sftr.2025.100490': {
+        badge: 'ESCI Q1', cls: 'q2',
+        title: 'Sustainability of Electronic Product Manufacturing through E-Waste Management and Reverse Logistics',
+        meta: 'Sustainable Futures (Elsevier), 2025, Vol. 9, 100490 · I.F. 6.7',
+        ga: 'papers/ga-10.svg',
+        source: 'Summarised from the full paper.',
+        problem: [
+          'Electronic devices such as smartphones and computers have short lifespans and are upgraded often, so their manufacture creates large amounts of e-waste and environmental harm.',
+          'The paper models a supply chain with multiple manufacturers and multiple retailers for one electronic product. Production is imperfect: machines can drift out of control and make a share of defective products, which harm the company’s reputation and consumer trust.',
+          'A two-stage autonomated inspection finds the imperfect products, which are reworked, so only perfect products reach the retailers.',
+          'After their end of life, products are collected by a reverse logistics network. A return processing unit tests, sorts and disassembles them; parts go for repairing or recycling, and the rest go as scrap to secondary manufacturers as raw material.'
+        ],
+        math: [
+          'The objective is to maximise total profit: revenue from selling price times demand, minus the total cost of the supply chain.',
+          'Demand at the retailers depends on the selling price, falling as the price moves from its minimum towards its maximum.',
+          'The model costs manufacturing, holding, two-stage inspection, rework, retailer ordering and holding, return processing (testing, sorting, disassembly), repairing, recycling and transport, with revenue from scrap sold to secondary manufacturers.',
+          'Decisions are the production quantity, the quantities sent from the return processor to repair and to recycling units, and the selling price, subject to supply covering demand.',
+          'The constrained problem is solved with sequential quadratic programming.'
+        ],
+        findings: [
+          'Pareto analysis of total cost shows the return processing unit (37.48%) and the manufacturing unit (29.46%) are the largest cost contributors, followed by recycling (19.96%) and repairing (12.83%). Rework and inspection are a very small share.',
+          'Higher transportation costs reduce profit only slightly, and higher holding costs reduce it moderately.',
+          'The costs of testing, inspecting, sorting and disassembling returned products lower the profit margin significantly.',
+          'Higher rework costs cause a slight decline in profit, higher repair costs a considerable decline, and higher recycling costs a significant reduction.'
+        ],
+        conclusions: [
+          'Combining advanced inspection with reverse logistics brings both economic and environmental benefits for electronic product waste management.',
+          'Investment in quality management systems reduces rework and related costs by preventing errors and lowering testing and inspection needs.',
+          'Managers should look for savings first in the manufacturing and return processing units; remanufacturing or refurbishing products can regain value and offset costs.',
+          'Stakeholder collaboration is key to sustainable life cycle management in the electronics sector.',
+          'Future work: inflation, fuzzy demand, a trade credit policy between supplier and retailer, and green technology investment to lower carbon emissions.'
+        ]
+      },
       '10.1016/j.apenergy.2025.126454': {
         badge: 'SCIE Q1', cls: 'q1',
         title: 'Sustainable Food Waste-to-Bioenergy Supply Chain with Rate of Return under Triple Bottom Line Approach',
