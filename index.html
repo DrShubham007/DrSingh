@@ -638,6 +638,7 @@
     .fp-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: auto; padding-top: 1.6rem; border-top: 1px solid rgba(248, 243, 230, .15); }
     .fp-stats b { display: block; font-family: 'EB Garamond', serif; font-weight: 600; font-size: 2.8rem; line-height: 1; color: var(--fp-gold); }
     .fp-stats span { display: block; margin-top: .4rem; font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; opacity: .75; }
+    .fp-verified { grid-column: 1 / -1; margin-top: -.3rem; font-family: 'DM Mono', monospace; font-size: .68rem; letter-spacing: .08em; color: var(--fp-gold); opacity: .9; }
     .fp-btn { align-self: flex-start; margin-top: 2rem; display: inline-flex; gap: .55rem; background: var(--fp-gold); color: var(--fp-navy); font-weight: 600; font-size: .92rem; padding: .8rem 1.3rem; }
     .fp-feature:hover .fp-btn { background: var(--fp-gold-2); }
     @media (max-width: 900px) {
@@ -924,8 +925,9 @@
         </div>
         <div class="fp-photo"><img src="papers/yonsei-underwood.jpg" alt="Underwood Hall, Yonsei University, Seoul" loading="lazy"></div>
         <div class="fp-stats">
-          <div><b>15+</b><span>Publications</span></div>
+          <div><b>426</b><span>Citations</span></div>
           <div><b>9</b><span>h-index</span></div>
+          <small class="fp-verified">&#10003; Verified by Scopus</small>
         </div>
         <span class="fp-btn">About me <span>→</span></span>
       </a>
