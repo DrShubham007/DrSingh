@@ -298,21 +298,29 @@
         badge: 'SCIE Q1', cls: 'q1',
         title: 'Supply Chain Management of E-Waste for End-of-Life Electronic Products with Reverse Logistics',
         meta: 'Mathematics (MDPI), 2023, Vol. 11, 124 · I.F. 2.3',
-        ga: '',
+        ga: 'papers/ga-08.svg',
+        source: 'Summarised from the full paper.',
         problem: [
-          'How to manage e-waste from end-of-life electronic products across multiple products, manufacturers and retailers, using reverse logistics to recover value and lower total supply chain cost.'
+          'Electronic waste is a growing environmental hazard: it contains harmful substances such as lead, mercury and chromium, but also valuable materials such as gold and copper that can be repaired or recycled. Many governments now require manufacturers to take responsibility for their products after use (extended producer responsibility), so reverse logistics is essential to keep e-waste out of improper disposal.',
+          'The paper models a supply chain for multiple electronic products with multiple manufacturers and retailers. In the forward chain, manufacturers make the products, retailers order and stock them, and markets meet demand. After the end of life, every product is returned to return processor units for testing and inspection, sorting and disassembly. Repairable parts go to repair units, recyclable parts go to recycling units, and parts that can be neither are sold as scrap raw material to a secondary manufacturer, so no e-waste is left (e-waste nullification).'
         ],
         math: [
-          'Mathematical model for multiple electronic products, multiple manufacturers and multiple retailers.',
-          'End-of-life products go to return processors for testing, sorting and disassembly.',
-          'Repairable parts go to repair units, recyclable parts go to recycling units, and the remaining material is sold as raw material to a secondary manufacturer.',
-          'Solved with a fixed point iteration technique, followed by a numerical example and sensitivity analysis.'
+          'The objective is to minimise the total supply chain cost while nullifying e-waste.',
+          'Costs include manufacturing, retailer ordering and holding, testing and inspection, sorting and disassembly at the return processors, repair, recycling, and transportation between all stages, offset by revenue from scrap sold to the secondary manufacturer.',
+          'Mass balance constraints send every returned product to repair, recycling or scrap, and demand constraints make production meet the deterministic demand in each market.',
+          'Decision variables are the production quantities and the flows from manufacturers to retailers, retailers to markets, and return processors to repair and recycling units.',
+          'Solved with a fixed point iteration technique, a non-linear programming method that gives a closed-form solution.'
         ],
         findings: [
-          'The numerical example and sensitivity analysis show that the total cost of the supply chain falls under the proposed e-waste nullification strategy.'
+          'The disassembly cost at the return processor is the most sensitive parameter, and testing and inspection costs affect the total cost similarly for increases and decreases.',
+          'Total supply chain cost rises linearly as repair and recycling costs increase, and these costs are among the most important in the model.',
+          'Changes in market demand cause sizeable changes in the total cost.',
+          'Selling scrap as raw material to a secondary manufacturer generates revenue that offsets part of the repair and recycling burden.'
         ],
         conclusions: [
-          'The e-waste nullification strategy is a useful tool for managers pursuing long-term sustainability.'
+          'Applying waste nullification to the electronic product supply chain lets firms recover value from end-of-life products through repair, recycling and scrap sales, keeping e-waste out of landfills while minimising total cost.',
+          'Managers can optimise order quantities and timing to control how fast e-waste is created, and the model solves large real-world problems in reasonable time.',
+          'Future work could add the triple bottom line (economic, environmental and social aspects), carbon tax policy, the type and lifetime of disposed products, disposal rates and customer awareness.'
         ]
       }
     };
