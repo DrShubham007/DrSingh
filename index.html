@@ -976,12 +976,21 @@
       // Show anything already scrolled past (fast scrolls and nav jumps can skip the observer)
       let fadeTick = false;
       const revealPassed = () => {
-        document.querySelectorAll('.fade-in:not(.visible)').forEach(el => {
+        document.querySelectorAll('.fade-in:not(.visible):not(.door-replay)').forEach(el => {
           if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add('visible');
         });
         fadeTick = false;
       };
       window.addEventListener('scroll', () => { if (!fadeTick) { fadeTick = true; requestAnimationFrame(revealPassed); } }, { passive: true });
+      // Research cards: close when out of view, swing open again every time they come back
+      const doors = document.querySelector('#research .interests-grid');
+      if (doors) {
+        doors.classList.add('door-replay');
+        observer.unobserve(doors);
+        new IntersectionObserver((entries) => {
+          entries.forEach(e => e.target.classList.toggle('visible', e.isIntersecting));
+        }, { threshold: 0.15 }).observe(doors);
+      }
     } catch(e) {
       document.body.classList.remove('js-loaded');
     }
