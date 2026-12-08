@@ -483,8 +483,22 @@
     #research .interest-card:nth-child(4) { transition-delay: 0.45s; }
     #research .interest-card:nth-child(5) { transition-delay: 0.6s; }
     #research .interest-card:nth-child(6) { transition-delay: 0.75s; }
+    /* Publication rows: each one swings in from alternating sides in 3D as it scrolls into view */
+    body.js-loaded #publications .pub-list.fade-in { opacity: 1; transform: none; }
+    body.js-loaded #publications .pub-item {
+      opacity: 0;
+      transform-origin: 50% 100%;
+      transform: perspective(1200px) translate3d(-140px, 60px, -220px) rotateX(38deg) rotateY(18deg);
+      transition: opacity 0.8s ease, transform 1.1s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s;
+    }
+    body.js-loaded #publications .pub-item:nth-child(even) {
+      transform: perspective(1200px) translate3d(140px, 60px, -220px) rotateX(38deg) rotateY(-18deg);
+    }
+    body.js-loaded #publications .pub-item.row-in { opacity: 1; transform: perspective(1200px) translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg); }
     @media (prefers-reduced-motion: reduce) {
       .fade-in, body.js-loaded .fade-in { transform: none; transition: opacity 0.4s ease; }
+      body.js-loaded #publications .pub-item,
+      body.js-loaded #publications .pub-item:nth-child(even) { transform: none; }
       body.js-loaded #research .interests-grid .interest-card,
       body.js-loaded #research .interests-grid.visible .interest-card,
       body.js-loaded #research .interests-grid.visible .interest-card:hover { transform: none; transition-delay: 0s; }
@@ -1141,6 +1155,11 @@
           entries.forEach(e => e.target.classList.toggle('visible', e.isIntersecting));
         }, { threshold: 0.15 }).observe(doors);
       }
+      // Publication rows: each animates in on its own and replays every time it comes back into view
+      const rowObs = new IntersectionObserver((entries) => {
+        entries.forEach(e => e.target.classList.toggle('row-in', e.isIntersecting));
+      }, { threshold: 0.12 });
+      document.querySelectorAll('#publications .pub-item').forEach(el => rowObs.observe(el));
     } catch(e) {
       document.body.classList.remove('js-loaded');
     }
