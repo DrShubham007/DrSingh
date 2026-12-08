@@ -695,14 +695,16 @@
         --accent: #0e6ea6;
         --accent-light: #0e6ea611;
     }
-    /* Technical Skills and Academic Positions: front-page navy background, ivory text, gold headings */
-    #skills, #experience {
-      --ink: #f8f3e6; --muted: rgba(248, 243, 230, 0.78); --cyan: #c9a227; --gold: #c9a227; --gold-light: #c9a227;
-      --rule: rgba(248, 243, 230, 0.18); --navy-light: rgba(248, 243, 230, 0.25); --paper: #13294a;
-      background: #13294a !important; color: #f8f3e6;
+    /* Technical Skills, Academic Positions, Grants & Fellowships: lighter navy from the front-page family, readable ivory text, gold headings */
+    #skills, #experience, section:has(.awards-grid) {
+      --ink: #fdfaf2; --muted: rgba(253, 250, 242, 0.9); --cyan: #e6c158; --gold: #e6c158; --gold-light: #e6c158;
+      --rule: rgba(253, 250, 242, 0.25); --navy-light: rgba(253, 250, 242, 0.35); --paper: #2c4b77;
+      background: #2c4b77 !important; color: #fdfaf2;
     }
-    #experience .tl-date { color: rgba(248, 243, 230, 0.7); }
-    #experience .tl-org { color: #f8f3e6; }
+    #experience .tl-date { color: rgba(253, 250, 242, 0.85); }
+    #experience .tl-org { color: #fdfaf2; }
+    section:has(.awards-grid) .award-card { background: rgba(255, 255, 255, 0.07); border-color: rgba(253, 250, 242, 0.3); }
+    section:has(.awards-grid) .award-year { color: rgba(253, 250, 242, 0.85); }
   </style>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
