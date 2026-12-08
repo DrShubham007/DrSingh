@@ -317,50 +317,49 @@
         z-index: 6; pointer-events: none; opacity: 0;
       }
       .pub-car svg, .pub-car-front svg { display: block; width: 100%; height: 100%; overflow: visible; }
-      .pub-item:hover .pub-car { animation: pubCarRun 4.4s cubic-bezier(0.45, 0.05, 0.35, 1) forwards; }
-      .pub-item:hover .pub-car .wheel { animation: pubCarWheel 0.45s linear 9; }
-      .pub-item:hover .pub-car-front { animation: pubCarFront 4.4s ease-out forwards; }
+      .pub-item:hover .pub-car { animation: pubCarRun 6s linear forwards; }
+      .pub-item:hover .pub-car .wheel { animation: pubCarWheel 0.45s linear 12; }
+      .pub-item:hover .pub-car-front { animation: pubCarFront 6s ease-out forwards; }
     }
     .pub-car .wheel { transform-box: fill-box; transform-origin: 50% 50%; }
-    .pub-car .smoke { opacity: 0; transform-box: fill-box; transform-origin: 50% 50%; }
     @keyframes pubCarRun {
-      0%   { left: 8px; top: -40px; transform: perspective(700px) rotateY(0deg) rotateZ(0deg); opacity: 0; animation-timing-function: ease-in; }
-      5%   { opacity: 1; }
-      50%  { left: calc(100% - 300px); top: -40px; transform: perspective(700px) rotateY(0deg) rotateZ(0deg); animation-timing-function: ease-in-out; }
-      60%  { left: calc(100% - 222px); top: -41px; transform: perspective(700px) rotateY(-10deg) rotateZ(-2deg); animation-timing-function: ease-out; }
-      70%  { left: calc(100% - 165px); top: -36px; transform: perspective(700px) rotateY(32deg) rotateZ(3deg); }
-      78%  { left: calc(100% - 135px); top: -18px; transform: perspective(700px) rotateY(52deg) rotateZ(5deg); }
-      85%  { left: calc(100% - 120px); top: 4px; transform: perspective(700px) rotateY(66deg) rotateZ(4deg); opacity: 1; }
-      89%  { left: calc(100% - 116px); top: 14px; transform: perspective(700px) rotateY(74deg) rotateZ(2deg); opacity: 0; }
-      100% { left: calc(100% - 116px); top: 14px; transform: perspective(700px) rotateY(74deg) rotateZ(2deg); opacity: 0; }
+      0% { left: 8px; top: -40px; transform: perspective(700px) rotateY(0deg) scale(0.95); z-index: 6; opacity: 0; animation-timing-function: ease-in-out; }
+      4% { opacity: 1; }
+      38.0% { left: calc(100% - 285px); top: -40px; transform: perspective(700px) rotateY(0deg) scale(0.92); z-index: 6; }
+      46.0% { left: calc(100% - 115px); top: -42px; transform: perspective(700px) rotateY(38deg) scale(0.87); z-index: 2; }
+      47.6% { left: calc(100% - 91px); top: -41px; transform: perspective(700px) rotateY(53deg) scale(0.87); z-index: 2; }
+      49.2% { left: calc(100% - 69px); top: -36px; transform: perspective(700px) rotateY(68deg) scale(0.89); z-index: 2; }
+      50.8% { left: calc(100% - 50px); top: -29px; transform: perspective(700px) rotateY(83deg) scale(0.91); z-index: 2; }
+      52.3% { left: calc(100% - 35px); top: -20px; transform: perspective(700px) rotateY(98deg) scale(0.94); z-index: 2; }
+      53.9% { left: calc(100% - 26px); top: -9px; transform: perspective(700px) rotateY(113deg) scale(0.97); z-index: 2; }
+      55.5% { left: calc(100% - 23px); top: 2px; transform: perspective(700px) rotateY(128deg) scale(1.00); z-index: 2; }
+      57.1% { left: calc(100% - 26px); top: 13px; transform: perspective(700px) rotateY(143deg) scale(1.03); z-index: 7; }
+      58.7% { left: calc(100% - 35px); top: 24px; transform: perspective(700px) rotateY(158deg) scale(1.06); z-index: 7; }
+      60.2% { left: calc(100% - 50px); top: 33px; transform: perspective(700px) rotateY(173deg) scale(1.09); z-index: 7; }
+      61.8% { left: calc(100% - 69px); top: 40px; transform: perspective(700px) rotateY(188deg) scale(1.11); z-index: 7; }
+      63.4% { left: calc(100% - 91px); top: 45px; transform: perspective(700px) rotateY(203deg) scale(1.13); z-index: 7; }
+      65.0% { left: calc(100% - 115px); top: 46px; transform: perspective(700px) rotateY(218deg) scale(1.13); z-index: 7; }
+      66.6% { left: calc(100% - 139px); top: 45px; transform: perspective(700px) rotateY(233deg) scale(1.13); z-index: 7; }
+      68.2% { left: calc(100% - 161px); top: 40px; transform: perspective(700px) rotateY(248deg) scale(1.11); z-index: 7; }
+      69.8% { left: calc(100% - 180px); top: 33px; transform: perspective(700px) rotateY(263deg) scale(1.09); z-index: 7; }
+      71.3% { left: calc(100% - 195px); top: 24px; transform: perspective(700px) rotateY(278deg) scale(1.06); z-index: 7; }
+      72.9% { left: calc(100% - 204px); top: 13px; transform: perspective(700px) rotateY(293deg) scale(1.03); z-index: 7; }
+      74.5% { left: calc(100% - 207px); top: 2px; transform: perspective(700px) rotateY(308deg) scale(1.00); z-index: 7; }
+      76.1% { left: calc(100% - 204px); top: -9px; transform: perspective(700px) rotateY(323deg) scale(0.97); z-index: 2; }
+      77.7% { left: calc(100% - 195px); top: -20px; transform: perspective(700px) rotateY(338deg) scale(0.93); z-index: 2; }
+      79.2% { left: calc(100% - 180px); top: -29px; transform: perspective(700px) rotateY(353deg) scale(0.91); z-index: 2; }
+      80.8% { left: calc(100% - 161px); top: -36px; transform: perspective(700px) rotateY(368deg) scale(0.89); z-index: 2; }
+      82.4% { left: calc(100% - 139px); top: -41px; transform: perspective(700px) rotateY(383deg) scale(0.87); z-index: 2; }
+      84.0% { left: calc(100% - 115px); top: -42px; transform: perspective(700px) rotateY(398deg) scale(0.87); z-index: 2; opacity: 1; }
+      90.0% { left: calc(100% - 45px); top: 19px; transform: perspective(700px) rotateY(418deg) scale(1.04); z-index: 7; }
+      94.0% { left: calc(100% - 115px); top: 42px; transform: perspective(700px) rotateY(450deg) scale(1.00); z-index: 7; opacity: 1; }
+      97.0% { left: calc(100% - 115px); top: 42px; transform: perspective(700px) rotateY(450deg) scale(1.00); z-index: 7; opacity: 0; }
+      100.0% { left: calc(100% - 115px); top: 42px; transform: perspective(700px) rotateY(450deg) scale(1.00); z-index: 7; opacity: 0; }
     }
     @keyframes pubCarFront {
-      0%, 85% { opacity: 0; transform: translateY(-20px) perspective(500px) rotateY(-60deg) rotateZ(-4deg) scale(0.92); }
-      89% { opacity: 1; transform: translateY(-8px) perspective(500px) rotateY(-30deg) rotateZ(-3deg) scale(0.96); }
-      94% { opacity: 1; transform: translateY(2px) perspective(500px) rotateY(10deg) rotateZ(2deg) scale(1.03); }
-      97% { transform: translateY(-1px) perspective(500px) rotateY(-4deg) rotateZ(-1deg) scale(1); }
-      100% { opacity: 1; transform: translateY(0) perspective(500px) rotateY(0deg) rotateZ(0deg) scale(1); }
-    }
-    /* tyre smoke trail along the drift arc */
-    .pub-smoke { display: none; }
-    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-      .pub-smoke {
-        display: block; position: absolute; width: 38px; height: 38px; border-radius: 50%;
-        background: radial-gradient(circle, rgba(205, 212, 222, 0.95) 0%, rgba(190, 199, 211, 0.6) 45%, rgba(190, 199, 211, 0) 72%);
-        z-index: 5; pointer-events: none; opacity: 0;
-      }
-      .pub-item:hover .pub-smoke { animation: pubSmokePuff 1.5s ease-out both; }
-      .pub-smoke:nth-of-type(1) { left: calc(100% - 290px); top: -22px; animation-delay: 2.65s !important; }
-      .pub-smoke:nth-of-type(2) { left: calc(100% - 245px); top: -24px; animation-delay: 2.95s !important; }
-      .pub-smoke:nth-of-type(3) { left: calc(100% - 205px); top: -18px; animation-delay: 3.2s !important; }
-      .pub-smoke:nth-of-type(4) { left: calc(100% - 175px); top: -4px; animation-delay: 3.42s !important; }
-      .pub-smoke:nth-of-type(5) { left: calc(100% - 158px); top: 14px; animation-delay: 3.62s !important; }
-      .pub-smoke:nth-of-type(6) { left: calc(100% - 150px); top: 34px; animation-delay: 3.82s !important; }
-    }
-    @keyframes pubSmokePuff {
-      0% { opacity: 0; transform: scale(0.3); }
-      18% { opacity: 0.85; transform: scale(1); }
-      100% { opacity: 0; transform: scale(2.6) translate(-12px, -8px); }
+      0%, 93% { opacity: 0; transform: perspective(500px) rotateY(-50deg) scale(0.95); }
+      97% { opacity: 1; transform: perspective(500px) rotateY(8deg) scale(1.03); }
+      100% { opacity: 1; transform: perspective(500px) rotateY(0deg) scale(1); }
     }
     @keyframes pubCarWheel { to { transform: rotate(360deg); } }
     .pub-item:nth-child(5n+1) { --car: #0d0f14; }  /* Black Sapphire Metallic */
@@ -370,7 +369,7 @@
     .pub-item:nth-child(5n+5) { --car: #3d4249; }  /* Sophisto Grey */
     /* ribbon form */
     .pub-badge {
-      position: absolute; top: 0.6rem; right: -10px;
+      position: absolute; top: 0.6rem; right: -10px; z-index: 4;
       padding: 0.42rem 1rem 0.42rem 1.25rem;
       border: none; border-radius: 0; color: #fff;
       box-shadow: 0 3px 8px rgba(14, 60, 120, 0.18);
@@ -1232,7 +1231,6 @@
         '<defs><linearGradient id="carShine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".38" stop-color="#fff" stop-opacity=".1"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient>' +
         '<linearGradient id="carGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6a84a0"/><stop offset=".5" stop-color="#1b2533"/><stop offset="1" stop-color="#0b1017"/></linearGradient></defs>' +
         '<ellipse cx="130" cy="68" rx="124" ry="4" fill="#0e2340" opacity=".22"/>' +
-        '<g class="smoke"><circle cx="34" cy="62" r="10" fill="#cfd6df"/><circle cx="18" cy="58" r="8" fill="#dfe4ea"/><circle cx="46" cy="55" r="6" fill="#e9edf2"/></g>' +
         '<path d="' + carBody + '" fill="var(--car, #0d0f14)"/>' +
         '<path d="' + carBody + '" fill="url(#carShine)"/>' +
         '<path d="M70,30 L66,26 C78,19 91,15 106,15 L156,15 C169,15 179,21 189,29 Z" fill="url(#carGlass)" stroke="#e1e6ec" stroke-width="1.4" stroke-linejoin="round"/>' +
@@ -1275,7 +1273,6 @@
         front.className = 'pub-car-front';
         front.innerHTML = carFrontSVG;
         el.appendChild(front);
-        for (let i = 0; i < 6; i++) { const puff = document.createElement('span'); puff.className = 'pub-smoke'; el.appendChild(puff); }
       });
     } catch(e) {
       document.body.classList.remove('js-loaded');
