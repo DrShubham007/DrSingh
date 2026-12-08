@@ -336,9 +336,9 @@
       font-family: 'DM Mono', monospace; font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase;
       padding: 0.5rem 0.9rem; border-radius: 8px; cursor: pointer; text-decoration: none;
       border: 1.5px solid var(--cyan); color: var(--cyan); background: #fff;
-      transition: background 0.2s, color 0.2s, transform 0.2s;
+      transition: background 0.2s, color 0.2s, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s;
     }
-    .pub-btn:hover { background: var(--cyan); color: #fff; transform: translateY(-1px); }
+    .pub-btn:hover { background: var(--cyan); color: #fff; transform: translateY(-4px) scale(1.08); box-shadow: 0 8px 18px rgba(14, 60, 120, 0.22); }
     .pub-btn.primary { background: var(--gold); border-color: var(--gold); color: #fff; }
     .pub-btn.primary:hover { background: var(--gold-light); border-color: var(--gold-light); }
     .pub-toast {
