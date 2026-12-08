@@ -398,8 +398,25 @@
       transform: translate3d(0, 70px, -160px) rotateX(-32deg);
     }
     body.js-loaded .fade-in.visible { opacity: 1; transform: translate3d(0, 0, 0) rotateX(0deg); }
+    /* Research cards: each swings open like a door on a left hinge */
+    body.js-loaded #research .interests-grid.fade-in { transform: none; }
+    #research .interest-card {
+      transform-origin: 0% 50%;
+      transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.8s ease, border-color 0.3s, background 0.3s, box-shadow 0.4s;
+    }
+    body.js-loaded #research .interests-grid .interest-card { opacity: 0; transform: perspective(1000px) rotateY(-85deg); }
+    body.js-loaded #research .interests-grid.visible .interest-card { opacity: 1; transform: perspective(1000px) rotateY(0deg); }
+    body.js-loaded #research .interests-grid.visible .interest-card:hover { transform: perspective(1000px) rotateY(-12deg); box-shadow: 14px 10px 28px rgba(20, 60, 120, 0.12); transition-delay: 0s; }
+    #research .interest-card:nth-child(2) { transition-delay: 0.15s; }
+    #research .interest-card:nth-child(3) { transition-delay: 0.3s; }
+    #research .interest-card:nth-child(4) { transition-delay: 0.45s; }
+    #research .interest-card:nth-child(5) { transition-delay: 0.6s; }
+    #research .interest-card:nth-child(6) { transition-delay: 0.75s; }
     @media (prefers-reduced-motion: reduce) {
       .fade-in, body.js-loaded .fade-in { transform: none; transition: opacity 0.4s ease; }
+      body.js-loaded #research .interests-grid .interest-card,
+      body.js-loaded #research .interests-grid.visible .interest-card,
+      body.js-loaded #research .interests-grid.visible .interest-card:hover { transform: none; transition-delay: 0s; }
     }
 
     /* ── RESPONSIVE ── */
