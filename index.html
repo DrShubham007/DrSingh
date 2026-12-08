@@ -267,7 +267,7 @@
     .interest-card h3 { font-size: 1.05rem; font-weight: 500; margin-bottom: 0.4rem; color: var(--cyan); }
     .interest-card p { font-size: 0.9rem; color: var(--muted); }
 
-    /* ── PUBLICATIONS (3D flip cards) ── */
+    /* ── PUBLICATIONS (cards) ── */
     .pub-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 1.75rem; align-items: start; }
     .pub-item {
       position: relative;
@@ -280,42 +280,18 @@
       transition: box-shadow 0.3s, transform 0.3s;
     }
     .pub-item:hover { box-shadow: 0 14px 34px rgba(14, 60, 120, 0.16), 0 0 0 4px rgba(184, 134, 11, 0.10); }
-    .pub-flip { perspective: 1400px; outline: none; border-radius: 14px 14px 0 0; }
-    .pub-flip-inner {
-      display: grid;
-      transform-style: preserve-3d;
-      transition: transform 0.8s cubic-bezier(0.3, 0.7, 0.2, 1);
-    }
     .pub-face {
-      grid-area: 1 / 1;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
       padding: 1.6rem 1.7rem 1.2rem;
       border-radius: 14px 14px 0 0;
-      min-height: 190px;
       display: flex; flex-direction: column;
     }
     .pub-front { background: #fff; }
-    .pub-back {
-      transform: rotateY(180deg);
-      justify-content: center;
-      background: linear-gradient(140deg, #0b4a73 0%, var(--cyan) 55%, #1583c4 100%);
-      color: #fff;
-    }
-    @media (hover: hover) {
-      .pub-item.has-back .pub-flip:hover .pub-flip-inner { transform: rotateY(180deg); }
-    }
-    .pub-item.has-back .pub-flip:focus-visible .pub-flip-inner,
-    .pub-item.has-back.flipped .pub-flip-inner { transform: rotateY(180deg); }
     .pub-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.9rem; }
     .pub-num { font-family: 'DM Mono', monospace; font-size: 0.78rem; color: var(--gold); letter-spacing: 0.08em; }
     .pub-item h3 { font-size: 1.08rem; font-weight: 500; margin-bottom: 0.6rem; line-height: 1.4; color: var(--ink); }
     .pub-link { color: var(--ink); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.2s, color 0.2s; }
     .pub-link:hover { color: var(--cyan); border-bottom-color: var(--cyan); }
     .pub-meta { font-size: 0.88rem; color: var(--muted); }
-    .pub-hint { margin-top: auto; padding-top: 0.8rem; font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cyan); opacity: 0.75; }
-    .pub-back-label { font-family: 'DM Mono', monospace; font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; color: #f6d27a; margin-bottom: 0.8rem; }
-    .pub-finding { font-size: 1.22rem; line-height: 1.45; font-style: italic; color: #fff; }
     .pub-badge {
       font-family: 'DM Mono', monospace;
       font-size: 0.62rem;
@@ -361,9 +337,6 @@
       .pub-face { padding: 1.3rem 1.2rem 1rem; }
       .pub-actions { padding: 0.8rem 1.2rem 1rem; }
       .pub-abstract { padding: 0 1.2rem 1.2rem; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .pub-flip-inner { transition: none; }
     }
 
     /* ── SKILLS ── */
@@ -872,17 +845,13 @@
         </div>
       </div>
 
-      <div class="pub-item has-back" data-doi="10.1016/j.apenergy.2025.126454">
-        <div class="pub-flip" tabindex="0">
+      <div class="pub-item" data-doi="10.1016/j.apenergy.2025.126454">
+        <div class="pub-flip">
           <div class="pub-flip-inner">
             <div class="pub-face pub-front">
               <div class="pub-top"><span class="pub-num">06</span><span class="pub-badge q1">SCIE Q1</span></div>
               <h3><a href="https://doi.org/10.1016/j.apenergy.2025.126454" target="_blank" rel="noopener" class="pub-link">Sustainable Food Waste-to-Bioenergy Supply Chain with Rate of Return under Triple Bottom Line Approach</a></h3>
-              <p class="pub-meta">Applied Energy (Elsevier), 2025, Vol. 399, 126454 · I.F. 12.2</p><span class="pub-hint" aria-hidden="true">Hover to flip ↻</span>
-            </div>
-            <div class="pub-face pub-back">
-              <div class="pub-back-label">Key finding</div>
-              <p class="pub-finding">An incentive at an optimal acquisition cost of $3.4 raises the food-waste rate of return by 96.7%.</p>
+              <p class="pub-meta">Applied Energy (Elsevier), 2025, Vol. 399, 126454 · I.F. 12.2</p>
             </div>
           </div>
         </div>
@@ -910,17 +879,13 @@
         </div>
       </div>
 
-      <div class="pub-item has-back" data-doi="10.3390/math11010124">
-        <div class="pub-flip" tabindex="0">
+      <div class="pub-item" data-doi="10.3390/math11010124">
+        <div class="pub-flip">
           <div class="pub-flip-inner">
             <div class="pub-face pub-front">
               <div class="pub-top"><span class="pub-num">08</span><span class="pub-badge q1">SCIE Q1</span></div>
               <h3><a href="https://doi.org/10.3390/math11010124" target="_blank" rel="noopener" class="pub-link">Supply Chain Management of E-Waste for End-of-Life Electronic Products with Reverse Logistics</a></h3>
-              <p class="pub-meta">Mathematics (MDPI), 2023, Vol. 11, 124 · I.F. 2.3</p><span class="pub-hint" aria-hidden="true">Hover to flip ↻</span>
-            </div>
-            <div class="pub-face pub-back">
-              <div class="pub-back-label">Key finding</div>
-              <p class="pub-finding">Routing end-of-life electronics to repair, recycling and secondary manufacturing lowers total supply chain cost.</p>
+              <p class="pub-meta">Mathematics (MDPI), 2023, Vol. 11, 124 · I.F. 2.3</p>
             </div>
           </div>
         </div>
@@ -1182,7 +1147,7 @@
         update();
       }
     } catch(e) {}
-    // Publication cards: tap to flip on touch screens, Cite copies an APA citation, abstract toggle
+    // Publication cards: Cite copies an APA citation, abstract toggle
     (function () {
       const toast = document.createElement('div');
       toast.className = 'pub-toast'; toast.setAttribute('role', 'status');
@@ -1200,10 +1165,6 @@
       };
       document.querySelectorAll('#publications .pub-item').forEach(card => {
         const doi = card.dataset.doi;
-        const flip = card.querySelector('.pub-flip');
-        if (card.classList.contains('has-back') && !window.matchMedia('(hover: hover)').matches) {
-          flip.addEventListener('click', (e) => { if (!e.target.closest('a')) card.classList.toggle('flipped'); });
-        }
         const cite = card.querySelector('.pub-cite');
         cite.addEventListener('click', async () => {
           const title = card.querySelector('.pub-link').textContent.trim();
