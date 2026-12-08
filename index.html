@@ -609,6 +609,12 @@
     .fp-feature { justify-content: space-between; padding: 2.2rem 2rem 2rem; background: radial-gradient(110% 60% at 90% 100%, var(--fp-navy-3) 0%, var(--fp-navy-2) 60%); }
     .fp-feature h2 { margin-top: 1rem; font-family: 'EB Garamond', serif; font-weight: 500; font-size: clamp(1.9rem, 2.8vw, 2.7rem); line-height: 1.15; color: var(--fp-ivory); }
     .fp-role { margin-top: .8rem; font-size: 1.05rem; opacity: .9; }
+    .fp-photo { position: relative; margin: auto -2rem; padding: 1.6rem 0; overflow: hidden; }
+    .fp-feature .fp-stats { margin-top: 0; }
+    .fp-photo img { display: block; width: 100%; aspect-ratio: 454 / 360; object-fit: cover; transition: transform .8s ease; }
+    .fp-feature:hover .fp-photo img { transform: scale(1.04); }
+    .fp-photo::after { content: ""; position: absolute; inset: 1.6rem 0; pointer-events: none;
+      background: linear-gradient(180deg, rgba(19, 41, 74, 0.85) 0%, rgba(19, 41, 74, 0) 22%, rgba(19, 41, 74, 0) 70%, rgba(19, 41, 74, 0.9) 100%); }
     .fp-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: auto; padding-top: 1.6rem; border-top: 1px solid rgba(248, 243, 230, .15); }
     .fp-stats b { display: block; font-family: 'EB Garamond', serif; font-weight: 600; font-size: 2.8rem; line-height: 1; color: var(--fp-gold); }
     .fp-stats span { display: block; margin-top: .4rem; font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; opacity: .75; }
@@ -849,6 +855,7 @@
           <h2>Dr. Shubham Kumar Singh</h2>
           <p class="fp-role">Postdoctoral Researcher<br>Yonsei University (QS #42), Seoul</p>
         </div>
+        <div class="fp-photo"><img src="papers/yonsei-underwood.jpg" alt="Underwood Hall, Yonsei University, Seoul" loading="lazy"></div>
         <div class="fp-stats">
           <div><b>15+</b><span>Publications</span></div>
           <div><b>9</b><span>h-index</span></div>
