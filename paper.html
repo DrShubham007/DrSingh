@@ -240,23 +240,29 @@
         badge: 'SCIE Q1', cls: 'q1',
         title: 'Sustainable Food Waste-to-Bioenergy Supply Chain with Rate of Return under Triple Bottom Line Approach',
         meta: 'Applied Energy (Elsevier), 2025, Vol. 399, 126454 · I.F. 12.2',
-        ga: '',
+        ga: 'papers/ga-06.svg',
+        source: 'Summarised from the full paper.',
         problem: [
-          'How to design a food waste-to-bioenergy supply chain that balances economic, environmental and social performance (the triple bottom line), and how to raise the rate at which food waste is returned for conversion into bioenergy.'
+          'Food waste makes up a large part of municipal solid waste and is often sent to landfills, while energy demand keeps rising. Turning food waste into bioenergy addresses both problems, but the supply chain has to be economically viable, environmentally sound and socially beneficial at the same time. A further difficulty is that consumers return too little food waste, and the supply varies with the seasons.',
+          'The paper designs a food waste-to-bioenergy supply chain. Food waste is gathered from consumers at collection centres, where awareness campaigns and financial incentives encourage returns, and secondary feedstock is bought when returns are low. At the bioenergy plant the waste is crushed and mixed with wastewater sludge, delivered by pipeline from a wastewater treatment plant, in an anaerobic digester. The biogas runs a combined heat and power (CHP) engine. Electricity goes to the grid, heat travels through insulated pipelines to demand points, and the digestate becomes organic fertilizer.'
         ],
         math: [
-          'Multi-objective mixed integer linear programming (MOMILP) model of the food waste-to-bioenergy supply chain.',
-          'Solved with multi-objective particle swarm optimization (MOPSO).',
-          'An incentive-based food waste collection policy built into the model.',
-          'Several food waste availability scenarios tested.',
-          'Life cycle assessment used to measure environmental and social impacts.'
+          'A multi-objective mixed integer linear programming model on the triple bottom line: minimise total supply chain cost, minimise environmental impact and maximise social impact.',
+          'Cost covers facility installation, awareness spending, incentives, inventory, production, secondary feedstock and transportation by trucks and pipelines.',
+          'An incentive-based collection policy: a modified sigmoid function links the incentive (acquisition cost) and awareness to the rate of return of food waste, so returns rise steeply at first and then level off.',
+          'Environmental impact is measured with Eco-indicator 99, and social impact with the social life cycle assessment of products framework (job creation and community well-being).',
+          'Solved with multi-objective particle swarm optimisation, which produces a set of Pareto-optimal trade-off solutions.'
         ],
         findings: [
-          'An incentive at an optimal acquisition cost of $3.4 raises the food waste rate of return by 96.7%.',
-          'Procuring secondary feedstock lowers supply chain risk, but raises total cost by 17.12%, environmental impact by 3.92% and social impact by 16.67%.'
+          'The incentive mechanism raises the food waste return rate from 19% to 96.7%, at an optimal acquisition cost of $3.4 per unit. Paying more than this raises cost without noticeably raising returns.',
+          'Buying secondary feedstock keeps bioenergy production stable when returns are low, but increases total cost by 17.12%, environmental impact by 3.92% and social impact by 16.67%.',
+          'Setting up bioenergy plants accounts for most of the total cost (97.2%), while transportation plays a minor role. A falling return rate raises total cost the most of the three objectives.',
+          'The economic objective opens small plants in cost-efficient locations, the social objective opens large plants in underdeveloped regions, and the environmental objective places small plants where transport emissions are lowest.'
         ],
         conclusions: [
-          'A well-priced incentive for food waste collection sharply increases the food waste available for bioenergy, while relying on secondary feedstock trades lower supply risk for higher cost and higher environmental and social impact.'
+          'Turning food waste into bioenergy under a triple bottom line framework improves environmental performance and reduces reliance on fossil fuels, and the Pareto trade-offs let decision-makers choose a strategy that fits their priorities.',
+          'Managers should adjust incentives with collection trends to keep the return rate high, use secondary feedstock in a balanced way, choose high-capacity plants where feasible for jobs and economies of scale, and invest in efficient infrastructure such as insulated heat pipelines.',
+          'Governments and industry can support these supply chains through tax benefits, subsidies and public awareness programmes. Future work could add uncertainty, real-time data with machine learning, and automated sorting and processing.'
         ]
       },
       '10.3390/math11010124': {
