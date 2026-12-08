@@ -281,16 +281,16 @@
     }
     .pub-item:hover { box-shadow: 0 14px 34px rgba(14, 60, 120, 0.16), 0 0 0 4px rgba(184, 134, 11, 0.10); }
     .pub-face {
-      padding: 1.6rem 1.7rem 1.2rem;
+      padding: 0.85rem 1.2rem 0.75rem;
       border-radius: 14px 14px 0 0;
       display: flex; flex-direction: column;
     }
     .pub-front { background: #fff; }
-    .pub-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.9rem; }
+    .pub-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.45rem; }
     .pub-num { font-family: 'DM Mono', monospace; font-size: 0.78rem; color: var(--gold); letter-spacing: 0.08em; }
     .pub-item h3 { font-size: 1.08rem; font-weight: 500; margin-bottom: 0.6rem; line-height: 1.4; color: var(--ink); }
-    .pub-link { color: var(--ink); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.2s, color 0.2s; }
-    .pub-link:hover { color: var(--cyan); border-bottom-color: var(--cyan); }
+    .pub-link { display: inline-block; transform-origin: 0% 50%; color: var(--ink); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.2s, color 0.2s, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), text-shadow 0.25s; }
+    .pub-link:hover { color: var(--cyan); border-bottom-color: var(--cyan); transform: translateY(-3px) scale(1.02); text-shadow: 0 6px 14px rgba(14, 60, 120, 0.18); }
     .pub-meta { font-size: 0.88rem; color: var(--muted); }
     .pub-badge {
       font-family: 'DM Mono', monospace;
@@ -307,7 +307,7 @@
     .pub-badge.book { color: var(--muted); border-color: var(--muted); }
     /* ribbon form */
     .pub-badge {
-      position: absolute; top: 1.15rem; right: -10px;
+      position: absolute; top: 0.6rem; right: -10px;
       padding: 0.42rem 1rem 0.42rem 1.25rem;
       border: none; border-radius: 0; color: #fff;
       box-shadow: 0 3px 8px rgba(14, 60, 120, 0.18);
@@ -327,7 +327,7 @@
     .pub-badge.q2::after { border-top-color: #6e4f07; }
     .pub-actions {
       display: flex; flex-wrap: wrap; gap: 0.6rem;
-      padding: 0.9rem 1.7rem 1.1rem;
+      padding: 0.65rem 1.2rem 0.75rem;
       border-top: 1.5px solid #dbe5f3;
       background: linear-gradient(180deg, #f8fbff, #f1f6fd);
       border-radius: 0 0 14px 14px;
@@ -350,8 +350,8 @@
     .pub-toast.show { opacity: 1; transform: translate(-50%, 0); }
     @media (max-width: 560px) {
       .pub-list { grid-template-columns: 1fr; }
-      .pub-face { padding: 1.3rem 1.2rem 1rem; }
-      .pub-actions { padding: 0.8rem 1.2rem 1rem; }
+      .pub-face { padding: 0.8rem 1rem 0.7rem; }
+      .pub-actions { padding: 0.6rem 1rem 0.7rem; }
     }
 
     /* ── SKILLS ── */
