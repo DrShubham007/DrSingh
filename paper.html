@@ -57,6 +57,12 @@
     .panel li::before { content: ''; position: absolute; left: 0; top: 0.72em; width: 7px; height: 7px; border-radius: 2px; background: var(--gold); }
     .findings li::before { background: var(--cyan); }
     .ga img { display: block; width: 100%; height: auto; border-radius: 10px; }
+    .ga { padding: 0.6rem; }
+    .ga a { display: block; cursor: zoom-in; }
+    .ga-hint { margin-top: 0.5rem; font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); text-align: right; }
+    @media (min-width: 1000px) {
+      #ga .ga { margin-left: calc(50% - min(47vw, 640px)); margin-right: calc(50% - min(47vw, 640px)); }
+    }
     .placeholder { color: var(--muted); font-style: italic; text-align: center; padding: 2.4rem 1rem; border: 1.5px dashed var(--rule); border-radius: 10px; background: #f8fbff; }
     .source { margin-top: 2.5rem; font-size: 0.88rem; color: var(--muted); }
     .source a { color: var(--cyan); }
@@ -174,7 +180,7 @@
       const list = (items, cls) => '<div class="panel' + (cls ? ' ' + cls : '') + '"><ul>' + items.map(i => '<li>' + esc(i) + '</li>').join('') + '</ul></div>';
       const para = (items) => '<div class="panel">' + items.map(i => '<p>' + esc(i) + '</p>').join('') + '</div>';
       const ga = p.ga
-        ? '<div class="panel ga"><img src="' + esc(p.ga) + '" alt="Graphical abstract: ' + esc(p.title) + '"/></div>'
+        ? '<div class="panel ga"><a href="' + esc(p.ga) + '" target="_blank" rel="noopener" title="Open full size"><img src="' + esc(p.ga) + '" alt="Graphical abstract: ' + esc(p.title) + '"/></a></div><p class="ga-hint">Click the figure to open it full size</p>'
         : '<div class="panel"><div class="placeholder">The graphical abstract will be added soon.</div></div>';
       main.innerHTML =
         '<div class="hero">' +
