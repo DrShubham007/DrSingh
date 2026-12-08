@@ -581,7 +581,91 @@
       .edu-detail { text-align: left; }
       footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
     }
+
+    /* ── FRONT PAGE (preview design): white background, navy tiles, ivory text, gold actions ── */
+    .fp { --fp-navy: #0b1f3a; --fp-navy-2: #13294a; --fp-navy-3: #1b365e; --fp-ivory: #f8f3e6; --fp-gold: #c9a227; --fp-gold-2: #e0bb45;
+      background: #ffffff; color: var(--fp-navy); padding: 7.5rem 6% 4.5rem; font-family: 'Inter', system-ui, sans-serif; line-height: 1.55; }
+    .fp-grid { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1.4fr; gap: 1rem; }
+    .fp-h1 { font-family: 'EB Garamond', serif; font-weight: 700; font-size: clamp(2.6rem, 5vw, 4.4rem); line-height: 1.02; color: var(--fp-navy); }
+    .fp-l2 { display: block; padding-left: 2.4em; }
+    .fp-intro { padding-bottom: 3rem; }
+    .fp-row { display: flex; align-items: center; gap: 2.5rem; margin-top: 1.4rem; }
+    .fp-row p { font-size: 1.05rem; color: #33445e; }
+    .fp-round { flex: none; width: 68px; height: 68px; border-radius: 50%; background: var(--fp-gold); display: grid; place-items: center; transition: background .2s, transform .2s; }
+    .fp-round:hover { background: var(--fp-gold-2); transform: translateX(4px); }
+    .fp-round svg { width: 28px; height: 28px; }
+    .fp-masonry { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .fp-col { display: flex; flex-direction: column; gap: 1rem; }
+    .fp-offset { padding-top: 3.5rem; }
+    .fp-t { position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: 1.5rem; background: var(--fp-navy-2); color: var(--fp-ivory); text-decoration: none;
+      box-shadow: 0 10px 24px rgba(11, 31, 58, .14); outline: 1px solid transparent; transition: background .25s, outline-color .25s; }
+    .fp-t:hover { background: var(--fp-navy-3); outline-color: var(--fp-gold); }
+    .fp-t h3 { margin-top: .4rem; font-family: 'Inter', system-ui, sans-serif; font-size: 1.25rem; font-weight: 600; line-height: 1.3; color: var(--fp-ivory); }
+    .fp-t h3::after { content: " ›"; color: var(--fp-gold); font-size: 1.3em; line-height: 0; }
+    .fp-label { font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; opacity: .75; }
+    .fp-num { font-family: 'EB Garamond', serif; font-weight: 600; font-size: 4rem; line-height: 1; color: var(--fp-gold); }
+    .fp-tall { min-height: 440px; } .fp-mid { min-height: 320px; } .fp-short { min-height: 240px; }
+    .fp-art { position: absolute; inset: 0 0 30% 0; padding: 1rem; display: grid; place-items: center; }
+    .fp-feature { justify-content: space-between; padding: 2.2rem 2rem 2rem; background: radial-gradient(110% 60% at 90% 100%, var(--fp-navy-3) 0%, var(--fp-navy-2) 60%); }
+    .fp-feature h2 { margin-top: 1rem; font-family: 'EB Garamond', serif; font-weight: 500; font-size: clamp(1.9rem, 2.8vw, 2.7rem); line-height: 1.15; color: var(--fp-ivory); }
+    .fp-role { margin-top: .8rem; font-size: 1.05rem; opacity: .9; }
+    .fp-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: auto; padding-top: 1.6rem; border-top: 1px solid rgba(248, 243, 230, .15); }
+    .fp-stats b { display: block; font-family: 'EB Garamond', serif; font-weight: 600; font-size: 2.8rem; line-height: 1; color: var(--fp-gold); }
+    .fp-stats span { display: block; margin-top: .4rem; font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; opacity: .75; }
+    .fp-btn { align-self: flex-start; margin-top: 2rem; display: inline-flex; gap: .55rem; background: var(--fp-gold); color: var(--fp-navy); font-weight: 600; font-size: .92rem; padding: .8rem 1.3rem; }
+    .fp-feature:hover .fp-btn { background: var(--fp-gold-2); }
+    @media (max-width: 900px) {
+      .fp { padding: 6rem 1.25rem 3rem; }
+      .fp-grid { grid-template-columns: 1fr; }
+      .fp-l2 { padding-left: 1.2em; }
+      .fp-intro { padding-bottom: 2rem; }
+      .fp-row { gap: 1.2rem; }
+      .fp-round { width: 56px; height: 56px; }
+      .fp-offset { padding-top: 2rem; }
+      .fp-tall { min-height: 300px; } .fp-mid, .fp-short { min-height: 200px; }
+      .fp-t h3 { font-size: 1.05rem; }
+    }
+
+    /* ── Colour theme: white background, deep navy (primary), warm ivory (secondary), elegant gold (actions and highlights) ── */
+    body {
+      --ink: #0b1f3a;
+      --paper: #ffffff;
+      --gold: #c9a227;
+      --gold-light: #a8861c;
+      --gold-dim: #c9a22722;
+      --cyan: #0b1f3a;
+      --cyan-dim: #0b1f3a11;
+      --navy: #f8f3e6;
+      --navy-mid: #efe7d2;
+      --navy-light: #e6dcc3;
+      --muted: #4a5a72;
+      --rule: #e6dcc3;
+      --surface: #f8f3e6;
+      --accent: #0b1f3a;
+      --accent-light: #0b1f3a11;
+    }
+    nav { background: rgba(255, 255, 255, 0.96) !important; }
+    /* These two sections keep their original colours exactly */
+    #publications { background: #f4f6fb; }
+    #research, #publications {
+      --ink: #1a1f2e;
+        --paper: #f4f6fb;
+        --gold: #b8860b;
+        --gold-light: #a0720a;
+        --gold-dim: #b8860b22;
+        --cyan: #0e6ea6;
+        --cyan-dim: #0e6ea611;
+        --navy: #eef2fa;
+        --navy-mid: #e2e8f5;
+        --navy-light: #c8d4e8;
+        --muted: #5a6580;
+        --rule: #c8d4e8;
+        --surface: #e8edf8;
+        --accent: #0e6ea6;
+        --accent-light: #0e6ea611;
+    }
   </style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -598,25 +682,20 @@
   </nav>
 
   <!-- HERO -->
-  <div class="hero">
-    <div class="hero-left">
-      <div class="hero-tag">Postdoctoral Researcher · Yonsei University, Seoul</div>
-      <h1 class="hero-name">
-        <span class="firstname">Dr. Shubham Kumar</span>
-        <span class="lastname">Singh</span>
-      </h1>
-      <div class="hero-gold-rule"></div>
-      <p class="hero-desc">Operations Research & Sustainable Supply Chain Management — developing advanced optimization models for smart, green, and resilient systems.</p>
-      <div class="hero-links">
-        <a href="#publications" class="btn primary">View Publications</a>
-        <a href="#contact" class="btn">Get in Touch</a>
-      </div>
-    </div>
-    <div class="hero-right">
-
-      <!-- ANIMATED FIGURE -->
-      <div class="hero-figure">
-        <svg viewBox="0 0 460 410" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sustainability, Supply Chain and Mathematical Optimization" style="width:100%;max-width:460px;display:block;margin:0 auto 2rem;">
+  <!-- FRONT PAGE (preview design) -->
+  <div class="fp" id="top">
+    <div class="fp-grid">
+      <div>
+        <div class="fp-intro">
+          <h1 class="fp-h1">Stay true, <span class="fp-l2">leave an impression.</span></h1>
+          <div class="fp-row">
+            <p>Operations Research &amp; Sustainable Supply Chains</p>
+            <a class="fp-round" href="#about" aria-label="About me"><svg viewBox="0 0 24 24" fill="none" stroke="#0b1f3a" stroke-width="2.2"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+        <div class="fp-masonry">
+          <div class="fp-col">
+            <a class="fp-t fp-tall" href="#research"><div class="fp-art"><svg viewBox="0 0 460 410" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sustainability, Supply Chain and Mathematical Optimization" style="width:100%;height:100%;display:block;">
           <defs>
             <radialGradient id="hf-fillBlue" cx="50%" cy="35%" r="75%"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#cfe3f3"/></radialGradient>
             <radialGradient id="hf-fillGreen" cx="50%" cy="35%" r="75%"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#cdeedb"/></radialGradient>
@@ -755,32 +834,28 @@
             <text y="77" text-anchor="middle" font-size="10.5" font-weight="bold" letter-spacing="1.4" fill="#b8860b" font-family="DM Mono, monospace">MATHEMATICAL</text>
             <text y="91" text-anchor="middle" font-size="10.5" font-weight="bold" letter-spacing="1.4" fill="#b8860b" font-family="DM Mono, monospace">OPTIMIZATION</text>
           </g>
-        </svg>
-      </div>
-
-      <div class="hero-stats">
-        <div class="stat-item">
-          <div class="stat-num">15+</div>
-          <div class="stat-label">Peer-reviewed publications</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-num">9</div>
-          <div class="stat-label">h-index (Scopus)</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-num">#42</div>
-          <div class="stat-label">Yonsei — QS World Ranking</div>
-        </div>
-        <div class="stat-item">
-          <div class="stat-num small">DST-INSPIRE</div>
-          <div class="stat-label">Fellowship/Scholarship by Govt. of India</div>
+        </svg></div><div class="fp-label">Research</div><h3>Research areas</h3></a>
+            <a class="fp-t fp-short" href="#skills"><div class="fp-label">Expertise</div><h3>Skills</h3></a>
+          </div>
+          <div class="fp-col fp-offset">
+            <a class="fp-t fp-mid" href="#publications"><div class="fp-num">15+</div><div class="fp-label" style="margin-top:1rem">Peer-reviewed</div><h3>Publications</h3></a>
+            <a class="fp-t fp-mid" href="#contact"><div class="fp-label">Scopus · ORCID · WoS</div><h3>Contact</h3></a>
+          </div>
         </div>
       </div>
-      <div class="hero-ids">
-        <div>ORCID &nbsp;<span><a href="https://orcid.org/0000-0003-3089-4992" target="_blank" style="color:inherit;border-bottom:1px solid var(--rule);text-decoration:none;">0000-0003-3089-4992</a></span></div>
-        <div>Scopus &nbsp;<span><a href="https://www.scopus.com/authid/detail.uri?authorId=57208179791" target="_blank" style="color:inherit;border-bottom:1px solid var(--rule);text-decoration:none;">57208179791</a></span></div>
-        <div>WoS &nbsp;&nbsp;&nbsp;&nbsp;<span><a href="https://www.webofscience.com/wos/author/record/MZR-6026-2025" target="_blank" style="color:inherit;border-bottom:1px solid var(--rule);text-decoration:none;">MZR-6026-2025</a></span></div>
-      </div>
+      <a class="fp-t fp-feature" href="#about">
+        <div>
+          <div class="fp-label">About me</div>
+          <h2>Dr. Shubham Kumar Singh</h2>
+          <p class="fp-role">Postdoctoral Researcher<br>Yonsei University (QS #42), Seoul</p>
+        </div>
+        <div class="fp-stats">
+          <div><b>15+</b><span>Publications</span></div>
+          <div><b>9</b><span>h-index</span></div>
+          <div><b>#42</b><span>QS ranking</span></div>
+        </div>
+        <span class="fp-btn">About me <span>→</span></span>
+      </a>
     </div>
   </div>
 
