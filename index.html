@@ -267,41 +267,104 @@
     .interest-card h3 { font-size: 1.05rem; font-weight: 500; margin-bottom: 0.4rem; color: var(--cyan); }
     .interest-card p { font-size: 0.9rem; color: var(--muted); }
 
-    /* ── PUBLICATIONS ── */
-    .pub-list { display: flex; flex-direction: column; }
+    /* ── PUBLICATIONS (3D flip cards) ── */
+    .pub-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 1.75rem; align-items: start; }
     .pub-item {
+      position: relative;
+      border: 2.5px solid transparent;
+      border-radius: 16px;
+      background:
+        linear-gradient(#ffffff, #ffffff) padding-box,
+        linear-gradient(135deg, var(--gold) 0%, #f2c14e 30%, var(--cyan) 70%, #0b4a73 100%) border-box;
+      box-shadow: 0 6px 18px rgba(14, 60, 120, 0.08);
+      transition: box-shadow 0.3s, transform 0.3s;
+    }
+    .pub-item:hover { box-shadow: 0 14px 34px rgba(14, 60, 120, 0.16), 0 0 0 4px rgba(184, 134, 11, 0.10); }
+    .pub-flip { perspective: 1400px; outline: none; border-radius: 14px 14px 0 0; }
+    .pub-flip-inner {
       display: grid;
-      grid-template-columns: 3rem 1fr auto;
-      gap: 1.5rem;
-      align-items: start;
-      padding: 2rem 0;
-      border-bottom: 1px solid var(--rule);
-      transition: background 0.15s;
+      transform-style: preserve-3d;
+      transition: transform 0.8s cubic-bezier(0.3, 0.7, 0.2, 1);
     }
-    .pub-item:hover { background: var(--cyan-dim); padding-left: 1rem; padding-right: 1rem; margin: 0 -1rem; }
-    .pub-num {
-      font-family: 'DM Mono', monospace;
-      font-size: 0.72rem;
-      color: var(--gold);
-      padding-top: 0.3rem;
+    .pub-face {
+      grid-area: 1 / 1;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      padding: 1.6rem 1.7rem 1.2rem;
+      border-radius: 14px 14px 0 0;
+      min-height: 190px;
+      display: flex; flex-direction: column;
     }
-    .pub-content h3 { font-size: 1rem; font-weight: 500; margin-bottom: 0.4rem; line-height: 1.4; color: var(--ink); }
+    .pub-front { background: #fff; }
+    .pub-back {
+      transform: rotateY(180deg);
+      justify-content: center;
+      background: linear-gradient(140deg, #0b4a73 0%, var(--cyan) 55%, #1583c4 100%);
+      color: #fff;
+    }
+    @media (hover: hover) {
+      .pub-item.has-back .pub-flip:hover .pub-flip-inner { transform: rotateY(180deg); }
+    }
+    .pub-item.has-back .pub-flip:focus-visible .pub-flip-inner,
+    .pub-item.has-back.flipped .pub-flip-inner { transform: rotateY(180deg); }
+    .pub-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.9rem; }
+    .pub-num { font-family: 'DM Mono', monospace; font-size: 0.78rem; color: var(--gold); letter-spacing: 0.08em; }
+    .pub-item h3 { font-size: 1.08rem; font-weight: 500; margin-bottom: 0.6rem; line-height: 1.4; color: var(--ink); }
     .pub-link { color: var(--ink); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.2s, color 0.2s; }
     .pub-link:hover { color: var(--cyan); border-bottom-color: var(--cyan); }
-    .pub-content p { font-size: 0.88rem; color: var(--muted); }
+    .pub-meta { font-size: 0.88rem; color: var(--muted); }
+    .pub-hint { margin-top: auto; padding-top: 0.8rem; font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cyan); opacity: 0.75; }
+    .pub-back-label { font-family: 'DM Mono', monospace; font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; color: #f6d27a; margin-bottom: 0.8rem; }
+    .pub-finding { font-size: 1.22rem; line-height: 1.45; font-style: italic; color: #fff; }
     .pub-badge {
       font-family: 'DM Mono', monospace;
       font-size: 0.62rem;
+      font-weight: 600;
       letter-spacing: 0.08em;
-      padding: 0.25rem 0.6rem;
+      padding: 0.3rem 0.7rem;
       white-space: nowrap;
-      align-self: start;
-      margin-top: 0.3rem;
-      border: 1px solid;
+      border: 1.5px solid;
+      border-radius: 999px;
     }
     .pub-badge.q1 { color: var(--cyan); border-color: var(--cyan); background: var(--cyan-dim); }
-    .pub-badge.q2 { color: var(--gold); border-color: var(--gold-dim); background: var(--gold-dim); }
+    .pub-badge.q2 { color: var(--gold); border-color: var(--gold); background: var(--gold-dim); }
     .pub-badge.book { color: var(--muted); border-color: var(--muted); }
+    .pub-actions {
+      display: flex; flex-wrap: wrap; gap: 0.6rem;
+      padding: 0.9rem 1.7rem 1.1rem;
+      border-top: 1.5px solid #dbe5f3;
+      background: linear-gradient(180deg, #f8fbff, #f1f6fd);
+      border-radius: 0 0 14px 14px;
+    }
+    .pub-btn {
+      font-family: 'DM Mono', monospace; font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 0.5rem 0.9rem; border-radius: 8px; cursor: pointer; text-decoration: none;
+      border: 1.5px solid var(--cyan); color: var(--cyan); background: #fff;
+      transition: background 0.2s, color 0.2s, transform 0.2s;
+    }
+    .pub-btn:hover { background: var(--cyan); color: #fff; transform: translateY(-1px); }
+    .pub-btn.primary { background: var(--gold); border-color: var(--gold); color: #fff; }
+    .pub-btn.primary:hover { background: var(--gold-light); border-color: var(--gold-light); }
+    .pub-btn .chev { display: inline-block; transition: transform 0.3s; }
+    .pub-abs-toggle[aria-expanded="true"] .chev { transform: rotate(180deg); }
+    .pub-abstract { padding: 0 1.7rem 1.4rem; background: #f1f6fd; border-radius: 0 0 14px 14px; margin-top: -0.4rem; }
+    .pub-abstract p { font-size: 0.92rem; line-height: 1.7; color: var(--muted); padding-top: 0.9rem; border-top: 1px dashed var(--rule); }
+    .pub-toast {
+      position: fixed; left: 50%; bottom: 1.6rem; transform: translate(-50%, 1rem); opacity: 0; pointer-events: none;
+      font-family: 'DM Mono', monospace; font-size: 0.72rem; letter-spacing: 0.06em;
+      background: var(--ink); color: #fff; padding: 0.7rem 1.1rem; border-radius: 10px; z-index: 300;
+      transition: opacity 0.3s, transform 0.3s;
+    }
+    .pub-toast.show { opacity: 1; transform: translate(-50%, 0); }
+    @media (max-width: 560px) {
+      .pub-list { grid-template-columns: 1fr; }
+      .pub-face { padding: 1.3rem 1.2rem 1rem; }
+      .pub-actions { padding: 0.8rem 1.2rem 1rem; }
+      .pub-abstract { padding: 0 1.2rem 1.2rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pub-flip-inner { transition: none; }
+    }
 
     /* ── SKILLS ── */
     .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem; }
@@ -729,96 +792,177 @@
     <h2 class="section-title fade-in">Selected research output</h2>
     <div class="pub-list fade-in">
 
-      <div class="pub-item">
-        <div class="pub-num">01</div>
-        <div class="pub-content">
-          <h3><a href="https://doi.org/10.1002/bse.70710" target="_blank" class="pub-link">Designing a Sustainable Green Hydrogen Supply Chain Network: Multiobjective Optimization with AI-Assisted Smart Inspection and Public Engagement Strategies</a></h3>
-          <p>Business Strategy and the Environment (Wiley), 2026, pp. 1–28 · I.F. 13.3</p>
+      <div class="pub-item" data-doi="10.1002/bse.70710">
+        <div class="pub-flip">
+          <div class="pub-flip-inner">
+            <div class="pub-face pub-front">
+              <div class="pub-top"><span class="pub-num">01</span><span class="pub-badge q1">SSCI Q1</span></div>
+              <h3><a href="https://doi.org/10.1002/bse.70710" target="_blank" rel="noopener" class="pub-link">Designing a Sustainable Green Hydrogen Supply Chain Network: Multiobjective Optimization with AI-Assisted Smart Inspection and Public Engagement Strategies</a></h3>
+              <p class="pub-meta">Business Strategy and the Environment (Wiley), 2026, pp. 1–28 · I.F. 13.3</p>
+            </div>
+          </div>
         </div>
-        <div class="pub-badge q1">SSCI Q1</div>
+        <div class="pub-actions">
+          <a class="pub-btn primary" href="https://doi.org/10.1002/bse.70710" target="_blank" rel="noopener">Read paper (DOI)</a>
+          <button type="button" class="pub-btn pub-cite">Cite</button>
+        </div>
       </div>
 
-      <div class="pub-item">
-        <div class="pub-num">02</div>
-        <div class="pub-content">
-          <h3><a href="https://doi.org/10.1016/j.est.2026.123953" target="_blank" class="pub-link">Smart Transportation and Charging Infrastructure Within Closed-loop Supply Chain Optimization: A Zero-waste Approach for Electric Vehicle Battery</a></h3>
-          <p>Journal of Energy Storage (Elsevier), 2026, Vol. 179, 123953 · I.F. 10.7</p>
+      <div class="pub-item" data-doi="10.1016/j.est.2026.123953">
+        <div class="pub-flip">
+          <div class="pub-flip-inner">
+            <div class="pub-face pub-front">
+              <div class="pub-top"><span class="pub-num">02</span><span class="pub-badge q1">SCIE Q1</span></div>
+              <h3><a href="https://doi.org/10.1016/j.est.2026.123953" target="_blank" rel="noopener" class="pub-link">Smart Transportation and Charging Infrastructure Within Closed-loop Supply Chain Optimization: A Zero-waste Approach for Electric Vehicle Battery</a></h3>
+              <p class="pub-meta">Journal of Energy Storage (Elsevier), 2026, Vol. 179, 123953 · I.F. 10.7</p>
+            </div>
+          </div>
         </div>
-        <div class="pub-badge q1">SCIE Q1</div>
+        <div class="pub-actions">
+          <a class="pub-btn primary" href="https://doi.org/10.1016/j.est.2026.123953" target="_blank" rel="noopener">Read paper (DOI)</a>
+          <button type="button" class="pub-btn pub-cite">Cite</button>
+        </div>
       </div>
 
-      <div class="pub-item">
-        <div class="pub-num">03</div>
-        <div class="pub-content">
-          <h3><a href="https://doi.org/10.1016/j.jii.2025.100884" target="_blank" class="pub-link">An Advanced Robust Possibilistic Chance-Constrained Programming Model for the Animal Fat-Based Biodiesel Supply Chain Network</a></h3>
-          <p>Journal of Industrial Information Integration (Elsevier), 2025, Vol. 47, 100884 · I.F. 11.2</p>
+      <div class="pub-item" data-doi="10.1016/j.jii.2025.100884">
+        <div class="pub-flip">
+          <div class="pub-flip-inner">
+            <div class="pub-face pub-front">
+              <div class="pub-top"><span class="pub-num">03</span><span class="pub-badge q1">SCIE Q1</span></div>
+              <h3><a href="https://doi.org/10.1016/j.jii.2025.100884" target="_blank" rel="noopener" class="pub-link">An Advanced Robust Possibilistic Chance-Constrained Programming Model for the Animal Fat-Based Biodiesel Supply Chain Network</a></h3>
+              <p class="pub-meta">Journal of Industrial Information Integration (Elsevier), 2025, Vol. 47, 100884 · I.F. 11.2</p>
+            </div>
+          </div>
         </div>
-        <div class="pub-badge q1">SCIE Q1</div>
+        <div class="pub-actions">
+          <a class="pub-btn primary" href="https://doi.org/10.1016/j.jii.2025.100884" target="_blank" rel="noopener">Read paper (DOI)</a>
+          <button type="button" class="pub-btn pub-cite">Cite</button>
+        </div>
       </div>
 
-      <div class="pub-item">
-        <div class="pub-num">05</div>
-        <div class="pub-content">
-          <h3><a href="https://doi.org/10.1016/j.jclepro.2024.142047" target="_blank" class="pub-link">Resilience of Sustainability for a Smart Production System to Produce Biodiesel from Waste Animal Fat</a></h3>
-          <p>Journal of Cleaner Production (Elsevier), 2024, Vol. 452, 142047 · I.F. 10.7</p>
+      <div class="pub-item" data-doi="10.1016/j.jclepro.2024.142047">
+        <div class="pub-flip">
+          <div class="pub-flip-inner">
+            <div class="pub-face pub-front">
+              <div class="pub-top"><span class="pub-num">04</span><span class="pub-badge q1">SCIE Q1</span></div>
+              <h3><a href="https://doi.org/10.1016/j.jclepro.2024.142047" target="_blank" rel="noopener" class="pub-link">Resilience of Sustainability for a Smart Production System to Produce Biodiesel from Waste Animal Fat</a></h3>
+              <p class="pub-meta">Journal of Cleaner Production (Elsevier), 2024, Vol. 452, 142047 · I.F. 10.7</p>
+            </div>
+          </div>
         </div>
-        <div class="pub-badge q1">SCIE Q1</div>
+        <div class="pub-actions">
+          <a class="pub-btn primary" href="https://doi.org/10.1016/j.jclepro.2024.142047" target="_blank" rel="noopener">Read paper (DOI)</a>
+          <button type="button" class="pub-btn pub-cite">Cite</button>
+        </div>
       </div>
 
-      <div class="pub-item">
-        <div class="pub-num">05</div>
-        <div class="pub-content">
-          <h3><a href="https://doi.org/10.1016/j.spc.2023.10.012" target="_blank" class="pub-link">Strategy Planning for Sustainable Biodiesel Supply Chain Produced from Waste Animal Fat</a></h3>
-          <p>Sustainable Production and Consumption (Elsevier), 2024, Vol. 44, 263–281 · I.F. 9.2</p>
+      <div class="pub-item" data-doi="10.1016/j.spc.2023.10.012">
+        <div class="pub-flip">
+          <div class="pub-flip-inner">
+            <div class="pub-face pub-front">
+              <div class="pub-top"><span class="pub-num">05</span><span class="pub-badge q1">SSCI Q1</span></div>
+              <h3><a href="https://doi.org/10.1016/j.spc.2023.10.012" target="_blank" rel="noopener" class="pub-link">Strategy Planning for Sustainable Biodiesel Supply Chain Produced from Waste Animal Fat</a></h3>
+              <p class="pub-meta">Sustainable Production and Consumption (Elsevier), 2024, Vol. 44, 263–281 · I.F. 9.2</p>
+            </div>
+          </div>
         </div>
-        <div class="pub-badge q1">SSCI Q1</div>
+        <div class="pub-actions">
+          <a class="pub-btn primary" href="https://doi.org/10.1016/j.spc.2023.10.012" target="_blank" rel="noopener">Read paper (DOI)</a>
+          <button type="button" class="pub-btn pub-cite">Cite</button>
+        </div>
       </div>
 
-      <div class="pub-item">
-        <div class="pub-num">06</div>
-        <div class="pub-content">
-          <h3><a href="https://doi.org/10.1016/j.apenergy.2025.126454" target="_blank" class="pub-link">Sustainable Food Waste-to-Bioenergy Supply Chain with Rate of Return under Triple Bottom Line Approach</a></h3>
-          <p>Applied Energy (Elsevier), 2025, Vol. 399, 126454 · I.F. 12.2</p>
+      <div class="pub-item has-back" data-doi="10.1016/j.apenergy.2025.126454">
+        <div class="pub-flip" tabindex="0">
+          <div class="pub-flip-inner">
+            <div class="pub-face pub-front">
+              <div class="pub-top"><span class="pub-num">06</span><span class="pub-badge q1">SCIE Q1</span></div>
+              <h3><a href="https://doi.org/10.1016/j.apenergy.2025.126454" target="_blank" rel="noopener" class="pub-link">Sustainable Food Waste-to-Bioenergy Supply Chain with Rate of Return under Triple Bottom Line Approach</a></h3>
+              <p class="pub-meta">Applied Energy (Elsevier), 2025, Vol. 399, 126454 · I.F. 12.2</p><span class="pub-hint" aria-hidden="true">Hover to flip ↻</span>
+            </div>
+            <div class="pub-face pub-back">
+              <div class="pub-back-label">Key finding</div>
+              <p class="pub-finding">An incentive at an optimal acquisition cost of $3.4 raises the food-waste rate of return by 96.7%.</p>
+            </div>
+          </div>
         </div>
-        <div class="pub-badge q1">SCIE Q1</div>
+        <div class="pub-actions">
+          <a class="pub-btn primary" href="https://doi.org/10.1016/j.apenergy.2025.126454" target="_blank" rel="noopener">Read paper (DOI)</a>
+          <button type="button" class="pub-btn pub-cite">Cite</button>
+            <button type="button" class="pub-btn pub-abs-toggle" aria-expanded="false" aria-controls="abs-06">Abstract <span class="chev" aria-hidden="true">▾</span></button>
+        </div>
+          <div class="pub-abstract" id="abs-06" hidden><p>A food waste-to-bioenergy supply chain model built on the triple bottom line, formulated as a multi-objective mixed integer linear program and solved with multi-objective particle swarm optimization. It adds an incentive-based collection policy, tests several food-waste availability scenarios, and assesses environmental and social impacts with life cycle assessment. An incentive at an optimal acquisition cost of $3.4 raises the food-waste rate of return by 96.7%, while procuring secondary feedstock lowers supply chain risk but raises total cost, environmental impact and social impact by 17.12%, 3.92% and 16.67%.</p></div>
       </div>
 
-      <div class="pub-item">
-        <div class="pub-num">07</div>
-        <div class="pub-content">
-          <h3><a href="https://doi.org/10.1016/j.jclepro.2022.134806" target="_blank" class="pub-link">Sustainable Biodiesel Supply Chain Model Based on Waste Animal Fat with Subsidy and Advertisement</a></h3>
-          <p>Journal of Cleaner Production (Elsevier), 2023, Vol. 382, 134806 · I.F. 10.7</p>
+      <div class="pub-item" data-doi="10.1016/j.jclepro.2022.134806">
+        <div class="pub-flip">
+          <div class="pub-flip-inner">
+            <div class="pub-face pub-front">
+              <div class="pub-top"><span class="pub-num">07</span><span class="pub-badge q1">SCIE Q1</span></div>
+              <h3><a href="https://doi.org/10.1016/j.jclepro.2022.134806" target="_blank" rel="noopener" class="pub-link">Sustainable Biodiesel Supply Chain Model Based on Waste Animal Fat with Subsidy and Advertisement</a></h3>
+              <p class="pub-meta">Journal of Cleaner Production (Elsevier), 2023, Vol. 382, 134806 · I.F. 10.7</p>
+            </div>
+          </div>
         </div>
-        <div class="pub-badge q1">SCIE Q1</div>
+        <div class="pub-actions">
+          <a class="pub-btn primary" href="https://doi.org/10.1016/j.jclepro.2022.134806" target="_blank" rel="noopener">Read paper (DOI)</a>
+          <button type="button" class="pub-btn pub-cite">Cite</button>
+        </div>
       </div>
 
-      <div class="pub-item">
-        <div class="pub-num">08</div>
-        <div class="pub-content">
-          <h3><a href="https://doi.org/10.3390/math11010124" target="_blank" class="pub-link">Supply Chain Management of E-Waste for End-of-Life Electronic Products with Reverse Logistics</a></h3>
-          <p>Mathematics (MDPI), 2023, Vol. 11, 124 · I.F. 2.3</p>
+      <div class="pub-item has-back" data-doi="10.3390/math11010124">
+        <div class="pub-flip" tabindex="0">
+          <div class="pub-flip-inner">
+            <div class="pub-face pub-front">
+              <div class="pub-top"><span class="pub-num">08</span><span class="pub-badge q1">SCIE Q1</span></div>
+              <h3><a href="https://doi.org/10.3390/math11010124" target="_blank" rel="noopener" class="pub-link">Supply Chain Management of E-Waste for End-of-Life Electronic Products with Reverse Logistics</a></h3>
+              <p class="pub-meta">Mathematics (MDPI), 2023, Vol. 11, 124 · I.F. 2.3</p><span class="pub-hint" aria-hidden="true">Hover to flip ↻</span>
+            </div>
+            <div class="pub-face pub-back">
+              <div class="pub-back-label">Key finding</div>
+              <p class="pub-finding">Routing end-of-life electronics to repair, recycling and secondary manufacturing lowers total supply chain cost.</p>
+            </div>
+          </div>
         </div>
-        <div class="pub-badge q1">SCIE Q1</div>
+        <div class="pub-actions">
+          <a class="pub-btn primary" href="https://doi.org/10.3390/math11010124" target="_blank" rel="noopener">Read paper (DOI)</a>
+          <button type="button" class="pub-btn pub-cite">Cite</button>
+            <button type="button" class="pub-btn pub-abs-toggle" aria-expanded="false" aria-controls="abs-08">Abstract <span class="chev" aria-hidden="true">▾</span></button>
+        </div>
+          <div class="pub-abstract" id="abs-08" hidden><p>A mathematical model for multiple electronic products, manufacturers and retailers, in which end-of-life products go to return processors for testing, sorting and disassembly. Repairable parts go to repair units, recyclable parts to recycling units, and the rest are sold as raw material to a secondary manufacturer. The model is solved with a fixed point iteration technique; a numerical example and sensitivity analysis show that total cost falls, making this e-waste nullification strategy a useful tool for managers pursuing long-term sustainability.</p></div>
       </div>
 
-      <div class="pub-item">
-        <div class="pub-num">09</div>
-        <div class="pub-content">
-          <h3><a href="https://doi.org/10.1016/j.rineng.2025.105917" target="_blank" class="pub-link">A Sustainable Production Model for Solid-State Batteries with Advertisement-based Demand and System Reliability Insights</a></h3>
-          <p>Results in Engineering (Elsevier), 2025, Vol. 27, 105917 · I.F. 9.4</p>
+      <div class="pub-item" data-doi="10.1016/j.rineng.2025.105917">
+        <div class="pub-flip">
+          <div class="pub-flip-inner">
+            <div class="pub-face pub-front">
+              <div class="pub-top"><span class="pub-num">09</span><span class="pub-badge q2">ESCI Q1</span></div>
+              <h3><a href="https://doi.org/10.1016/j.rineng.2025.105917" target="_blank" rel="noopener" class="pub-link">A Sustainable Production Model for Solid-State Batteries with Advertisement-based Demand and System Reliability Insights</a></h3>
+              <p class="pub-meta">Results in Engineering (Elsevier), 2025, Vol. 27, 105917 · I.F. 9.4</p>
+            </div>
+          </div>
         </div>
-        <div class="pub-badge q2">ESCI Q1</div>
+        <div class="pub-actions">
+          <a class="pub-btn primary" href="https://doi.org/10.1016/j.rineng.2025.105917" target="_blank" rel="noopener">Read paper (DOI)</a>
+          <button type="button" class="pub-btn pub-cite">Cite</button>
+        </div>
       </div>
 
-      <div class="pub-item">
-        <div class="pub-num">10</div>
-        <div class="pub-content">
-          <h3><a href="https://doi.org/10.1016/j.sftr.2025.100490" target="_blank" class="pub-link">Sustainability of Electronic Product Manufacturing through E-Waste Management and Reverse Logistics</a></h3>
-          <p>Sustainable Futures (Elsevier), 2025, Vol. 9, 100490 · I.F. 6.7</p>
+      <div class="pub-item" data-doi="10.1016/j.sftr.2025.100490">
+        <div class="pub-flip">
+          <div class="pub-flip-inner">
+            <div class="pub-face pub-front">
+              <div class="pub-top"><span class="pub-num">10</span><span class="pub-badge q2">ESCI Q1</span></div>
+              <h3><a href="https://doi.org/10.1016/j.sftr.2025.100490" target="_blank" rel="noopener" class="pub-link">Sustainability of Electronic Product Manufacturing through E-Waste Management and Reverse Logistics</a></h3>
+              <p class="pub-meta">Sustainable Futures (Elsevier), 2025, Vol. 9, 100490 · I.F. 6.7</p>
+            </div>
+          </div>
         </div>
-        <div class="pub-badge q2">ESCI Q1</div>
+        <div class="pub-actions">
+          <a class="pub-btn primary" href="https://doi.org/10.1016/j.sftr.2025.100490" target="_blank" rel="noopener">Read paper (DOI)</a>
+          <button type="button" class="pub-btn pub-cite">Cite</button>
+        </div>
       </div>
-
 
     </div>
   </section>
@@ -1038,6 +1182,49 @@
         update();
       }
     } catch(e) {}
+    // Publication cards: tap to flip on touch screens, Cite copies an APA citation, abstract toggle
+    (function () {
+      const toast = document.createElement('div');
+      toast.className = 'pub-toast'; toast.setAttribute('role', 'status');
+      document.body.appendChild(toast);
+      let toastTimer;
+      const say = (msg) => { toast.textContent = msg; toast.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 2600); };
+      const copy = async (text) => {
+        try { await navigator.clipboard.writeText(text); return true; }
+        catch (e) {
+          const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select();
+          let ok = false; try { ok = document.execCommand('copy'); } catch (e2) {}
+          ta.remove(); return ok;
+        }
+      };
+      document.querySelectorAll('#publications .pub-item').forEach(card => {
+        const doi = card.dataset.doi;
+        const flip = card.querySelector('.pub-flip');
+        if (card.classList.contains('has-back') && !window.matchMedia('(hover: hover)').matches) {
+          flip.addEventListener('click', (e) => { if (!e.target.closest('a')) card.classList.toggle('flipped'); });
+        }
+        const cite = card.querySelector('.pub-cite');
+        cite.addEventListener('click', async () => {
+          const title = card.querySelector('.pub-link').textContent.trim();
+          const meta = card.querySelector('.pub-meta').textContent.split(' · I.F.')[0].trim();
+          let text = title + '. ' + meta + '. https://doi.org/' + doi;
+          try {
+            const r = await fetch('https://doi.org/' + doi, { headers: { Accept: 'text/x-bibliography; style=apa; locale=en-US' } });
+            if (r.ok) { const t = (await r.text()).trim(); if (t) text = t; }
+          } catch (e) {}
+          say((await copy(text)) ? 'Citation copied to clipboard' : 'Could not copy citation');
+        });
+        const tog = card.querySelector('.pub-abs-toggle');
+        if (tog) {
+          const box = card.querySelector('.pub-abstract');
+          tog.addEventListener('click', () => {
+            const open = tog.getAttribute('aria-expanded') === 'true';
+            tog.setAttribute('aria-expanded', String(!open)); box.hidden = open;
+          });
+        }
+      });
+    })();
   </script>
 </body>
 </html>
