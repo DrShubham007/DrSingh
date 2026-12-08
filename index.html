@@ -319,32 +319,50 @@
       .pub-car svg, .pub-car-front svg { display: block; width: 100%; height: 100%; overflow: visible; }
       .pub-item:hover .pub-car { animation: pubCarRun 4.4s cubic-bezier(0.45, 0.05, 0.35, 1) forwards; }
       .pub-item:hover .pub-car .wheel { animation: pubCarWheel 0.45s linear 9; }
-      .pub-item:hover .pub-car .smoke { animation: pubCarSmoke 4.4s ease-out forwards; }
       .pub-item:hover .pub-car-front { animation: pubCarFront 4.4s ease-out forwards; }
     }
     .pub-car .wheel { transform-box: fill-box; transform-origin: 50% 50%; }
     .pub-car .smoke { opacity: 0; transform-box: fill-box; transform-origin: 50% 50%; }
     @keyframes pubCarRun {
-      0%   { left: 8px; top: -40px; transform: rotate(0deg); opacity: 0; }
+      0%   { left: 8px; top: -40px; transform: perspective(700px) rotateY(0deg) rotateZ(0deg); opacity: 0; animation-timing-function: ease-in; }
       5%   { opacity: 1; }
-      55%  { left: calc(100% - 250px); top: -40px; transform: rotate(0deg); }
-      68%  { left: calc(100% - 135px); top: -39px; transform: rotate(14deg); }
-      78%  { left: calc(100% - 62px); top: -8px; transform: rotate(72deg); }
-      86%  { left: calc(100% - 45px); top: 46px; transform: rotate(104deg); opacity: 1; }
-      91%  { left: calc(100% - 45px); top: 52px; transform: rotate(90deg); opacity: 0; }
-      100% { left: calc(100% - 45px); top: 52px; transform: rotate(90deg); opacity: 0; }
+      50%  { left: calc(100% - 300px); top: -40px; transform: perspective(700px) rotateY(0deg) rotateZ(0deg); animation-timing-function: ease-in-out; }
+      60%  { left: calc(100% - 222px); top: -41px; transform: perspective(700px) rotateY(-10deg) rotateZ(-2deg); animation-timing-function: ease-out; }
+      70%  { left: calc(100% - 165px); top: -36px; transform: perspective(700px) rotateY(32deg) rotateZ(3deg); }
+      78%  { left: calc(100% - 135px); top: -18px; transform: perspective(700px) rotateY(52deg) rotateZ(5deg); }
+      85%  { left: calc(100% - 120px); top: 4px; transform: perspective(700px) rotateY(66deg) rotateZ(4deg); opacity: 1; }
+      89%  { left: calc(100% - 116px); top: 14px; transform: perspective(700px) rotateY(74deg) rotateZ(2deg); opacity: 0; }
+      100% { left: calc(100% - 116px); top: 14px; transform: perspective(700px) rotateY(74deg) rotateZ(2deg); opacity: 0; }
     }
     @keyframes pubCarFront {
-      0%, 85% { opacity: 0; transform: perspective(400px) rotateY(80deg) scale(0.8); }
-      92% { opacity: 1; transform: perspective(400px) rotateY(-10deg) scale(1.06); }
-      100% { opacity: 1; transform: perspective(400px) rotateY(0deg) scale(1); }
+      0%, 85% { opacity: 0; transform: translateY(-20px) perspective(500px) rotateY(-60deg) rotateZ(-4deg) scale(0.92); }
+      89% { opacity: 1; transform: translateY(-8px) perspective(500px) rotateY(-30deg) rotateZ(-3deg) scale(0.96); }
+      94% { opacity: 1; transform: translateY(2px) perspective(500px) rotateY(10deg) rotateZ(2deg) scale(1.03); }
+      97% { transform: translateY(-1px) perspective(500px) rotateY(-4deg) rotateZ(-1deg) scale(1); }
+      100% { opacity: 1; transform: translateY(0) perspective(500px) rotateY(0deg) rotateZ(0deg) scale(1); }
+    }
+    /* tyre smoke trail along the drift arc */
+    .pub-smoke { display: none; }
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      .pub-smoke {
+        display: block; position: absolute; width: 38px; height: 38px; border-radius: 50%;
+        background: radial-gradient(circle, rgba(205, 212, 222, 0.95) 0%, rgba(190, 199, 211, 0.6) 45%, rgba(190, 199, 211, 0) 72%);
+        z-index: 5; pointer-events: none; opacity: 0;
+      }
+      .pub-item:hover .pub-smoke { animation: pubSmokePuff 1.5s ease-out both; }
+      .pub-smoke:nth-of-type(1) { left: calc(100% - 290px); top: -22px; animation-delay: 2.65s !important; }
+      .pub-smoke:nth-of-type(2) { left: calc(100% - 245px); top: -24px; animation-delay: 2.95s !important; }
+      .pub-smoke:nth-of-type(3) { left: calc(100% - 205px); top: -18px; animation-delay: 3.2s !important; }
+      .pub-smoke:nth-of-type(4) { left: calc(100% - 175px); top: -4px; animation-delay: 3.42s !important; }
+      .pub-smoke:nth-of-type(5) { left: calc(100% - 158px); top: 14px; animation-delay: 3.62s !important; }
+      .pub-smoke:nth-of-type(6) { left: calc(100% - 150px); top: 34px; animation-delay: 3.82s !important; }
+    }
+    @keyframes pubSmokePuff {
+      0% { opacity: 0; transform: scale(0.3); }
+      18% { opacity: 0.85; transform: scale(1); }
+      100% { opacity: 0; transform: scale(2.6) translate(-12px, -8px); }
     }
     @keyframes pubCarWheel { to { transform: rotate(360deg); } }
-    @keyframes pubCarSmoke {
-      0%, 60% { opacity: 0; transform: scale(0.4); }
-      72% { opacity: 0.75; transform: scale(1); }
-      90%, 100% { opacity: 0; transform: scale(1.9) translate(-10px, -4px); }
-    }
     .pub-item:nth-child(5n+1) { --car: #0d0f14; }  /* Black Sapphire Metallic */
     .pub-item:nth-child(5n+2) { --car: #131c30; }  /* Carbon Black Metallic, deep blue-black */
     .pub-item:nth-child(5n+3) { --car: #5a5f66; }  /* Oxide Grey Metallic */
@@ -1257,6 +1275,7 @@
         front.className = 'pub-car-front';
         front.innerHTML = carFrontSVG;
         el.appendChild(front);
+        for (let i = 0; i < 6; i++) { const puff = document.createElement('span'); puff.className = 'pub-smoke'; el.appendChild(puff); }
       });
     } catch(e) {
       document.body.classList.remove('js-loaded');
