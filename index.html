@@ -305,34 +305,45 @@
     .pub-badge.q1 { color: var(--cyan); border-color: var(--cyan); background: var(--cyan-dim); }
     .pub-badge.q2 { color: var(--gold); border-color: var(--gold); background: var(--gold-dim); }
     .pub-badge.book { color: var(--muted); border-color: var(--muted); }
-    /* Hover car: an original luxury-sedan drawing drives along the top edge, then drifts round the ribbon */
-    .pub-car { display: none; }
+    /* Hover car: an original luxury-sedan drawing drives along the top edge, drifts round the ribbon, then faces front below it */
+    .pub-car, .pub-car-front { display: none; }
     @media (hover: hover) and (prefers-reduced-motion: no-preference) {
       .pub-car {
-        display: block; position: absolute; left: 8px; top: -37px; width: 130px; height: 39px;
+        display: block; position: absolute; left: 8px; top: -40px; width: 150px; height: 42px;
         z-index: 6; pointer-events: none; opacity: 0; transform-origin: 50% 50%;
       }
-      .pub-car svg { display: block; width: 100%; height: 100%; overflow: visible; }
-      .pub-item:hover .pub-car { animation: pubCarRun 2.8s cubic-bezier(0.45, 0.05, 0.35, 1) forwards; }
-      .pub-item:hover .pub-car .wheel { animation: pubCarWheel 0.35s linear 7; }
-      .pub-item:hover .pub-car .smoke { animation: pubCarSmoke 2.8s ease-out forwards; }
+      .pub-car-front {
+        display: block; position: absolute; right: 3px; top: 40px; width: 74px; height: 46px;
+        z-index: 6; pointer-events: none; opacity: 0;
+      }
+      .pub-car svg, .pub-car-front svg { display: block; width: 100%; height: 100%; overflow: visible; }
+      .pub-item:hover .pub-car { animation: pubCarRun 4.4s cubic-bezier(0.45, 0.05, 0.35, 1) forwards; }
+      .pub-item:hover .pub-car .wheel { animation: pubCarWheel 0.45s linear 9; }
+      .pub-item:hover .pub-car .smoke { animation: pubCarSmoke 4.4s ease-out forwards; }
+      .pub-item:hover .pub-car-front { animation: pubCarFront 4.4s ease-out forwards; }
     }
     .pub-car .wheel { transform-box: fill-box; transform-origin: 50% 50%; }
     .pub-car .smoke { opacity: 0; transform-box: fill-box; transform-origin: 50% 50%; }
     @keyframes pubCarRun {
-      0%   { left: 8px; top: -37px; transform: rotate(0deg); opacity: 0; }
-      6%   { opacity: 1; }
-      55%  { left: calc(100% - 230px); top: -37px; transform: rotate(0deg); }
-      70%  { left: calc(100% - 120px); top: -36px; transform: rotate(14deg); }
-      82%  { left: calc(100% - 50px); top: -6px; transform: rotate(70deg); }
-      92%  { left: calc(100% - 35px); top: 40px; transform: rotate(104deg); }
-      100% { left: calc(100% - 35px); top: 52px; transform: rotate(90deg); opacity: 1; }
+      0%   { left: 8px; top: -40px; transform: rotate(0deg); opacity: 0; }
+      5%   { opacity: 1; }
+      55%  { left: calc(100% - 250px); top: -40px; transform: rotate(0deg); }
+      68%  { left: calc(100% - 135px); top: -39px; transform: rotate(14deg); }
+      78%  { left: calc(100% - 62px); top: -8px; transform: rotate(72deg); }
+      86%  { left: calc(100% - 45px); top: 46px; transform: rotate(104deg); opacity: 1; }
+      91%  { left: calc(100% - 45px); top: 52px; transform: rotate(90deg); opacity: 0; }
+      100% { left: calc(100% - 45px); top: 52px; transform: rotate(90deg); opacity: 0; }
+    }
+    @keyframes pubCarFront {
+      0%, 85% { opacity: 0; transform: perspective(400px) rotateY(80deg) scale(0.8); }
+      92% { opacity: 1; transform: perspective(400px) rotateY(-10deg) scale(1.06); }
+      100% { opacity: 1; transform: perspective(400px) rotateY(0deg) scale(1); }
     }
     @keyframes pubCarWheel { to { transform: rotate(360deg); } }
     @keyframes pubCarSmoke {
-      0%, 58% { opacity: 0; transform: scale(0.4); }
+      0%, 60% { opacity: 0; transform: scale(0.4); }
       72% { opacity: 0.75; transform: scale(1); }
-      100% { opacity: 0; transform: scale(1.9) translate(-10px, -4px); }
+      90%, 100% { opacity: 0; transform: scale(1.9) translate(-10px, -4px); }
     }
     .pub-item:nth-child(5n+1) { --car: #0d0f14; }  /* Black Sapphire Metallic */
     .pub-item:nth-child(5n+2) { --car: #131c30; }  /* Carbon Black Metallic, deep blue-black */
@@ -1194,30 +1205,58 @@
         entries.forEach(e => e.target.classList.toggle('row-in', e.isIntersecting));
       }, { threshold: 0.12 });
       document.querySelectorAll('#publications .pub-item').forEach(el => rowObs.observe(el));
-      // Hover car (drawn here, no logos): one copy per paper card
-      const carBody = 'M6,50 C6,42 13,38 26,36 L62,33 C75,24 93,13 113,12 L150,12 C167,12 179,20 191,30 L219,34 C229,36 235,40 235,48 L235,53 C235,56 233,58 230,58 L9,58 C6,58 5,56 5,54 Z';
-      const carWheel = (cx) => '<g class="wheel"><circle cx="' + cx + '" cy="57" r="13" fill="#111418"/><circle cx="' + cx + '" cy="57" r="8.5" fill="#b8c0c9"/>' +
-        [0, 36, 72, 108, 144].map(a => '<rect x="' + (cx - 0.9) + '" y="49" width="1.8" height="16" fill="#5d6670" transform="rotate(' + a + ' ' + cx + ' 57)"/>').join('') +
-        '<circle cx="' + cx + '" cy="57" r="2.4" fill="#2a3038"/></g>';
-      const carSVG = '<svg viewBox="0 0 240 72" aria-hidden="true">' +
-        '<defs><linearGradient id="carShine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".35" stop-color="#fff" stop-opacity=".08"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>' +
-        '<linearGradient id="carGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5c7590"/><stop offset=".5" stop-color="#1b2533"/><stop offset="1" stop-color="#0c1118"/></linearGradient></defs>' +
-        '<ellipse cx="122" cy="68" rx="112" ry="4" fill="#0e2340" opacity=".22"/>' +
-        '<g class="smoke"><circle cx="30" cy="62" r="9" fill="#cfd6df"/><circle cx="16" cy="58" r="7" fill="#dfe4ea"/><circle cx="40" cy="56" r="6" fill="#e9edf2"/></g>' +
+      // Hover car (drawn here, no logos): a side view that drives and drifts, and a front view that appears below the ribbon
+      const carBody = 'M5,52 C5,44 9,38 16,36 L22,31 L58,29 C72,22 88,13 104,11 L158,11 C172,11 184,19 196,28 L240,32 C247,33 251,36 252,41 L253,52 C253,56 251,58 247,58 L9,58 C6,58 5,56 5,54 Z';
+      const carWheel = (cx) => '<g class="wheel"><circle cx="' + cx + '" cy="56" r="14" fill="#0f1215"/><circle cx="' + cx + '" cy="56" r="10" fill="#c3cad2"/>' +
+        [0, 30, 60, 90, 120, 150].map(a => '<rect x="' + (cx - 0.8) + '" y="46.5" width="1.6" height="19" fill="#4f5862" transform="rotate(' + a + ' ' + cx + ' 56)"/>').join('') +
+        '<circle cx="' + cx + '" cy="56" r="2.6" fill="#252b33"/></g>';
+      const carSVG = '<svg viewBox="0 0 260 72" aria-hidden="true">' +
+        '<defs><linearGradient id="carShine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".38" stop-color="#fff" stop-opacity=".1"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient>' +
+        '<linearGradient id="carGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6a84a0"/><stop offset=".5" stop-color="#1b2533"/><stop offset="1" stop-color="#0b1017"/></linearGradient></defs>' +
+        '<ellipse cx="130" cy="68" rx="124" ry="4" fill="#0e2340" opacity=".22"/>' +
+        '<g class="smoke"><circle cx="34" cy="62" r="10" fill="#cfd6df"/><circle cx="18" cy="58" r="8" fill="#dfe4ea"/><circle cx="46" cy="55" r="6" fill="#e9edf2"/></g>' +
         '<path d="' + carBody + '" fill="var(--car, #0d0f14)"/>' +
         '<path d="' + carBody + '" fill="url(#carShine)"/>' +
-        '<path d="M70,33 C81,25 95,18 112,17 L128,17 L128,33 Z M132,17 L150,17 C163,17 173,23 183,31 L132,33 Z" fill="url(#carGlass)" stroke="#d5dbe2" stroke-width="1.1"/>' +
-        '<path d="M14,44 H226" stroke="#ffffff" stroke-opacity=".28" stroke-width="1"/>' +
-        '<path d="M130,34 V54 M88,34 C86,42 86,48 88,54" stroke="#000" stroke-opacity=".3" stroke-width=".8" fill="none"/>' +
-        '<rect x="222" y="40" width="12" height="4" rx="2" fill="#eaf5ff"/><rect x="5" y="41" width="10" height="4" rx="2" fill="#c3232c"/>' +
-        '<path d="M34,58 a18,18 0 0 1 36,0 Z M178,58 a18,18 0 0 1 36,0 Z" fill="#05070a"/>' +
-        carWheel(52) + carWheel(196) +
+        '<path d="M70,30 L66,26 C78,19 91,15 106,15 L156,15 C169,15 179,21 189,29 Z" fill="url(#carGlass)" stroke="#e1e6ec" stroke-width="1.4" stroke-linejoin="round"/>' +
+        '<path d="M134,15 V30" stroke="#0b0f15" stroke-width="3"/>' +
+        '<path d="M18,39 C80,37 180,37 246,38" stroke="#fff" stroke-opacity=".32" stroke-width="1.1" fill="none"/>' +
+        '<path d="M80,52 H184" stroke="#dfe5ec" stroke-opacity=".45" stroke-width="1.2"/>' +
+        '<path d="M98,31 C96,40 96,47 98,52 M134,31 V52" stroke="#000" stroke-opacity=".28" stroke-width=".8" fill="none"/>' +
+        '<rect x="112" y="35" width="8" height="1.8" rx=".9" fill="#d9dfe6"/><rect x="146" y="35" width="8" height="1.8" rx=".9" fill="#d9dfe6"/>' +
+        '<path d="M182,29 l7,-1 l2,4 l-8,1 z" fill="var(--car, #0d0f14)" stroke="#000" stroke-opacity=".3" stroke-width=".5"/>' +
+        '<path d="M249,38 L253,39 L253,51 L249,51 Z" fill="#c9d0d8"/>' +
+        '<path d="M238,35.5 L249,36.5 L249,38.2 L238,37.4 Z" fill="#f2f8ff"/><path d="M240,41 L249,41.5 L249,44 L240,43.5 Z" fill="#cfe3f5"/>' +
+        '<rect x="5" y="36" width="15" height="3" rx="1.5" fill="#c3232c"/><rect x="5" y="40.5" width="6" height="2" rx="1" fill="#7a1418"/>' +
+        '<path d="M38,58 a22,22 0 0 1 44,0 Z M184,58 a22,22 0 0 1 44,0 Z" fill="#05070a"/>' +
+        carWheel(60) + carWheel(206) +
+        '</svg>';
+      const carFrontSVG = '<svg viewBox="0 0 160 100" aria-hidden="true">' +
+        '<defs><linearGradient id="carFrontShine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient></defs>' +
+        '<ellipse cx="80" cy="95" rx="74" ry="5" fill="#0e2340" opacity=".25"/>' +
+        '<rect x="14" y="76" width="20" height="18" rx="4" fill="#0b0d10"/><rect x="126" y="76" width="20" height="18" rx="4" fill="#0b0d10"/>' +
+        '<path d="M40,12 C50,6 110,6 120,12 L132,40 L28,40 Z" fill="var(--car, #0d0f14)"/>' +
+        '<path d="M44,15 C54,10 106,10 116,15 L126,38 L34,38 Z" fill="#1b2533" stroke="#e1e6ec" stroke-width="1.2"/>' +
+        '<path d="M48,17 L70,17 L58,35 L40,35 Z" fill="#fff" opacity=".12"/>' +
+        '<path d="M28,38 L14,34 L12,41 L27,43 Z M132,38 L146,34 L148,41 L133,43 Z" fill="var(--car, #0d0f14)"/>' +
+        '<path d="M22,40 L138,40 C148,42 152,50 152,60 L152,82 C152,86 149,88 145,88 L15,88 C11,88 8,86 8,82 L8,60 C8,50 12,42 22,40 Z" fill="var(--car, #0d0f14)"/>' +
+        '<path d="M22,40 L138,40 C148,42 152,50 152,60 L152,82 C152,86 149,88 145,88 L15,88 C11,88 8,86 8,82 L8,60 C8,50 12,42 22,40 Z" fill="url(#carFrontShine)"/>' +
+        '<path d="M58,46 L78,46 L78,76 C70,78 62,77 58,74 Z" fill="#14181d" stroke="#d6dde5" stroke-width="2"/>' +
+        '<path d="M102,46 L82,46 L82,76 C90,78 98,77 102,74 Z" fill="#14181d" stroke="#d6dde5" stroke-width="2"/>' +
+        [62, 66, 70, 74, 86, 90, 94, 98].map(x => '<path d="M' + x + ',48 V74" stroke="#8b949e" stroke-width="1"/>').join('') +
+        '<path d="M16,50 L52,52 L52,55 L18,54 Z M144,50 L108,52 L108,55 L142,54 Z" fill="#f4f9ff"/>' +
+        '<path d="M20,60 L48,61 L47,68 L22,67 Z M140,60 L112,61 L113,68 L138,67 Z" fill="#cfe3f5" stroke="#9fb3c6" stroke-width=".8"/>' +
+        '<path d="M36,80 L124,80 L118,86 L42,86 Z" fill="#0b0d10"/>' +
+        '<path d="M30,80 L40,80 M120,80 L130,80" stroke="#d6dde5" stroke-width="1.2"/>' +
         '</svg>';
       document.querySelectorAll('#publications .pub-item').forEach(el => {
         const car = document.createElement('div');
         car.className = 'pub-car';
         car.innerHTML = carSVG;
         el.appendChild(car);
+        const front = document.createElement('div');
+        front.className = 'pub-car-front';
+        front.innerHTML = carFrontSVG;
+        el.appendChild(front);
       });
     } catch(e) {
       document.body.classList.remove('js-loaded');
