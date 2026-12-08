@@ -708,8 +708,8 @@
     section:has(.awards-grid) .award-card { transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s, border-color 0.25s, background 0.25s; }
     section:has(.awards-grid) .award-card:hover { transform: translateY(-6px) scale(1.04); border-color: #e6c158; background: rgba(255, 255, 255, 0.13); box-shadow: 0 14px 28px rgba(0, 0, 0, 0.3); }
     /* About: front-page navy text; boxed sidebar items that pop up on hover */
-    #about { --ink: #0b1f3a; --muted: #1f3352; }
-    #about .about-body p { color: #1f3352; }
+    #about { --ink: #0b1f3a; --muted: #0b1f3a; }
+    #about .about-body p, #about .about-body p strong, #about .about-body p em { color: #0b1f3a; opacity: 1; font-weight: 500; }
     #about .sb-box { background: #13294a; padding: 1.1rem 1.3rem; margin-bottom: 1rem; box-shadow: 0 8px 18px rgba(11, 31, 58, 0.14);
       transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s, outline-color 0.25s; outline: 1px solid transparent; }
     #about .sb-box h4 { color: #e6c158; }
@@ -1301,10 +1301,6 @@
         <div class="contact-item">
           <div class="contact-item-label">Work</div>
           <div class="contact-item-val" id="email-work"></div>
-        </div>
-        <div class="contact-item">
-          <div class="contact-item-label">Phone</div>
-          <div class="contact-item-val">+91-8979792868</div>
         </div>
         <div class="contact-item">
           <div class="contact-item-label">Location</div>
