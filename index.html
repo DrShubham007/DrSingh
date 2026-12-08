@@ -705,6 +705,8 @@
     #experience .tl-org { color: #fdfaf2; }
     section:has(.awards-grid) .award-card { background: rgba(255, 255, 255, 0.07); border-color: rgba(253, 250, 242, 0.3); }
     section:has(.awards-grid) .award-year { color: rgba(253, 250, 242, 0.85); }
+    section:has(.awards-grid) .award-card { transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s, border-color 0.25s, background 0.25s; }
+    section:has(.awards-grid) .award-card:hover { transform: translateY(-6px) scale(1.04); border-color: #e6c158; background: rgba(255, 255, 255, 0.13); box-shadow: 0 14px 28px rgba(0, 0, 0, 0.3); }
   </style>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
