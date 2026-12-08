@@ -321,10 +321,6 @@
     .pub-btn:hover { background: var(--cyan); color: #fff; transform: translateY(-1px); }
     .pub-btn.primary { background: var(--gold); border-color: var(--gold); color: #fff; }
     .pub-btn.primary:hover { background: var(--gold-light); border-color: var(--gold-light); }
-    .pub-btn .chev { display: inline-block; transition: transform 0.3s; }
-    .pub-abs-toggle[aria-expanded="true"] .chev { transform: rotate(180deg); }
-    .pub-abstract { padding: 0 1.7rem 1.4rem; background: #f1f6fd; border-radius: 0 0 14px 14px; margin-top: -0.4rem; }
-    .pub-abstract p { font-size: 0.92rem; line-height: 1.7; color: var(--muted); padding-top: 0.9rem; border-top: 1px dashed var(--rule); }
     .pub-toast {
       position: fixed; left: 50%; bottom: 1.6rem; transform: translate(-50%, 1rem); opacity: 0; pointer-events: none;
       font-family: 'DM Mono', monospace; font-size: 0.72rem; letter-spacing: 0.06em;
@@ -336,7 +332,6 @@
       .pub-list { grid-template-columns: 1fr; }
       .pub-face { padding: 1.3rem 1.2rem 1rem; }
       .pub-actions { padding: 0.8rem 1.2rem 1rem; }
-      .pub-abstract { padding: 0 1.2rem 1.2rem; }
     }
 
     /* ── SKILLS ── */
@@ -858,9 +853,8 @@
         <div class="pub-actions">
           <a class="pub-btn primary" href="https://doi.org/10.1016/j.apenergy.2025.126454" target="_blank" rel="noopener">Read paper (DOI)</a>
           <button type="button" class="pub-btn pub-cite">Cite</button>
-            <button type="button" class="pub-btn pub-abs-toggle" aria-expanded="false" aria-controls="abs-06">Abstract <span class="chev" aria-hidden="true">▾</span></button>
+            <a class="pub-btn pub-details" href="paper.html?doi=10.1016/j.apenergy.2025.126454">Paper details →</a>
         </div>
-          <div class="pub-abstract" id="abs-06" hidden><p>A food waste-to-bioenergy supply chain model built on the triple bottom line, formulated as a multi-objective mixed integer linear program and solved with multi-objective particle swarm optimization. It adds an incentive-based collection policy, tests several food-waste availability scenarios, and assesses environmental and social impacts with life cycle assessment. An incentive at an optimal acquisition cost of $3.4 raises the food-waste rate of return by 96.7%, while procuring secondary feedstock lowers supply chain risk but raises total cost, environmental impact and social impact by 17.12%, 3.92% and 16.67%.</p></div>
       </div>
 
       <div class="pub-item" data-doi="10.1016/j.jclepro.2022.134806">
@@ -892,9 +886,8 @@
         <div class="pub-actions">
           <a class="pub-btn primary" href="https://doi.org/10.3390/math11010124" target="_blank" rel="noopener">Read paper (DOI)</a>
           <button type="button" class="pub-btn pub-cite">Cite</button>
-            <button type="button" class="pub-btn pub-abs-toggle" aria-expanded="false" aria-controls="abs-08">Abstract <span class="chev" aria-hidden="true">▾</span></button>
+            <a class="pub-btn pub-details" href="paper.html?doi=10.3390/math11010124">Paper details →</a>
         </div>
-          <div class="pub-abstract" id="abs-08" hidden><p>A mathematical model for multiple electronic products, manufacturers and retailers, in which end-of-life products go to return processors for testing, sorting and disassembly. Repairable parts go to repair units, recyclable parts to recycling units, and the rest are sold as raw material to a secondary manufacturer. The model is solved with a fixed point iteration technique; a numerical example and sensitivity analysis show that total cost falls, making this e-waste nullification strategy a useful tool for managers pursuing long-term sustainability.</p></div>
       </div>
 
       <div class="pub-item" data-doi="10.1016/j.rineng.2025.105917">
@@ -1147,7 +1140,7 @@
         update();
       }
     } catch(e) {}
-    // Publication cards: Cite copies an APA citation, abstract toggle
+    // Publication cards: Cite copies an APA citation
     (function () {
       const toast = document.createElement('div');
       toast.className = 'pub-toast'; toast.setAttribute('role', 'status');
@@ -1176,14 +1169,6 @@
           } catch (e) {}
           say((await copy(text)) ? 'Citation copied to clipboard' : 'Could not copy citation');
         });
-        const tog = card.querySelector('.pub-abs-toggle');
-        if (tog) {
-          const box = card.querySelector('.pub-abstract');
-          tog.addEventListener('click', () => {
-            const open = tog.getAttribute('aria-expanded') === 'true';
-            tog.setAttribute('aria-expanded', String(!open)); box.hidden = open;
-          });
-        }
       });
     })();
   </script>

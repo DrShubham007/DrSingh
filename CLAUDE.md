@@ -20,7 +20,8 @@ Pushing to `main` republishes the site in about a minute. Browsers cache the old
 - Nav links use JS smooth scroll with an offset for the fixed bar, and `scroll-margin-top` on sections.
 
 ## Publications section (`#publications`)
-- Entries are `.pub-item` cards numbered 01, 02, … in order, showing number, badge, title and journal line (no flip; the owner removed it). Below each card: "Read paper (DOI)", "Cite" (copies an APA citation fetched from doi.org, with a title/journal fallback) and, when there is one, an expandable abstract. Abstracts must come from the paper itself, never invented. Numbers must stay consecutive: renumber when adding, removing or reordering.
+- Entries are `.pub-item` cards numbered 01, 02, … in order, showing number, badge, title and journal line (no flip; the owner removed it). Below each card: "Read paper (DOI)", "Cite" (copies an APA citation fetched from doi.org, with a title/journal fallback) and, when the paper has one, a "Paper details →" link to `paper.html?doi=<DOI>`.
+- `paper.html` is the per-paper page with five sections: Graphical Abstract, Problem, Mathematics, Findings, Conclusions. Its content lives in the `PAPERS` object in that file, keyed by DOI (`ga` is an image path, e.g. `papers/ga-06.png`, or empty for a placeholder). Add the card's "Paper details" link only once that paper has an entry. All content must come from the paper itself, never invented. Numbers must stay consecutive: renumber when adding, removing or reordering.
 - Show the title (linked to its DOI at https://doi.org/…), then journal (publisher), year, volume/article number, and `· I.F. x.x`. Do not show author names.
 - Badge classes: `q1` for SCIE/SSCI Q1, `q2` for ESCI. The badge text is the index plus the quartile, e.g. "SCIE Q1", "SSCI Q1", "ESCI Q1".
 - Business Strategy and the Environment and Sustainable Production and Consumption are SSCI, not SCIE.

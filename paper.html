@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Paper · Dr. Shubham Kumar Singh</title>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --ink: #1a1f2e; --paper: #f4f6fb; --gold: #b8860b; --gold-light: #a0720a; --gold-dim: #b8860b22;
+      --cyan: #0e6ea6; --cyan-dim: #0e6ea611; --muted: #5a6580; --rule: #c8d4e8; --surface: #e8edf8;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: var(--paper); color: var(--ink); font-family: 'EB Garamond', Georgia, serif; font-size: 18px; line-height: 1.7; }
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: 70px;
+      display: flex; align-items: center; justify-content: space-between; padding: 0 4rem;
+      background: rgba(244, 246, 251, 0.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule);
+    }
+    .nav-logo { font-family: 'DM Mono', monospace; font-size: 0.78rem; letter-spacing: 0.15em; color: var(--gold); text-transform: uppercase; text-decoration: none; }
+    .back { font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
+    .back:hover { color: var(--cyan); }
+    main { max-width: 960px; margin: 0 auto; padding: 120px 2rem 5rem; }
+    .hero {
+      padding: 2.4rem 2.4rem 2rem; border-radius: 18px; border: 2.5px solid transparent;
+      background: linear-gradient(#fff, #fff) padding-box, linear-gradient(135deg, var(--gold) 0%, #f2c14e 30%, var(--cyan) 70%, #0b4a73 100%) border-box;
+      box-shadow: 0 10px 30px rgba(14, 60, 120, 0.10);
+    }
+    .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.2rem; }
+    .kicker { font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cyan); }
+    .badge { font-family: 'DM Mono', monospace; font-size: 0.64rem; font-weight: 600; letter-spacing: 0.08em; padding: 0.3rem 0.75rem; border: 1.5px solid; border-radius: 999px; white-space: nowrap; }
+    .badge.q1 { color: var(--cyan); border-color: var(--cyan); background: var(--cyan-dim); }
+    .badge.q2 { color: var(--gold); border-color: var(--gold); background: var(--gold-dim); }
+    h1 { font-size: clamp(1.6rem, 3.2vw, 2.3rem); font-weight: 500; line-height: 1.25; color: var(--gold-light); margin-bottom: 0.9rem; }
+    .meta { color: var(--muted); font-size: 0.98rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
+    .btn {
+      font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase;
+      padding: 0.6rem 1rem; border-radius: 8px; cursor: pointer; text-decoration: none;
+      border: 1.5px solid var(--cyan); color: var(--cyan); background: #fff; transition: background 0.2s, color 0.2s, transform 0.2s;
+    }
+    .btn:hover { background: var(--cyan); color: #fff; transform: translateY(-1px); }
+    .btn.primary { background: var(--gold); border-color: var(--gold); color: #fff; }
+    .btn.primary:hover { background: var(--gold-light); border-color: var(--gold-light); }
+    .toc { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 2rem 0 0.5rem; }
+    .toc a { font-family: 'DM Mono', monospace; font-size: 0.64rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cyan); text-decoration: none; padding: 0.4rem 0.8rem; border-radius: 999px; background: #fff; border: 1px solid var(--rule); }
+    .toc a:hover { border-color: var(--cyan); }
+    section { margin-top: 3rem; scroll-margin-top: 90px; }
+    .label { display: flex; align-items: center; gap: 1rem; font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--cyan); margin-bottom: 1.1rem; }
+    .label::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
+    .panel { background: #fff; border: 1px solid var(--rule); border-radius: 14px; padding: 1.6rem 1.8rem; }
+    .panel p + p { margin-top: 0.8rem; }
+    .panel ul { list-style: none; }
+    .panel li { position: relative; padding-left: 1.4rem; }
+    .panel li + li { margin-top: 0.6rem; }
+    .panel li::before { content: ''; position: absolute; left: 0; top: 0.72em; width: 7px; height: 7px; border-radius: 2px; background: var(--gold); }
+    .findings li::before { background: var(--cyan); }
+    .ga img { display: block; width: 100%; height: auto; border-radius: 10px; }
+    .placeholder { color: var(--muted); font-style: italic; text-align: center; padding: 2.4rem 1rem; border: 1.5px dashed var(--rule); border-radius: 10px; background: #f8fbff; }
+    .source { margin-top: 2.5rem; font-size: 0.88rem; color: var(--muted); }
+    .source a { color: var(--cyan); }
+    .missing { text-align: center; padding: 4rem 1rem; }
+    .toast { position: fixed; left: 50%; bottom: 1.6rem; transform: translate(-50%, 1rem); opacity: 0; pointer-events: none; font-family: 'DM Mono', monospace; font-size: 0.72rem; background: var(--ink); color: #fff; padding: 0.7rem 1.1rem; border-radius: 10px; transition: opacity 0.3s, transform 0.3s; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    @media (max-width: 640px) {
+      nav { padding: 0 1.2rem; }
+      main { padding: 100px 1rem 4rem; }
+      .hero { padding: 1.6rem 1.3rem 1.4rem; }
+      .panel { padding: 1.2rem 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <a class="nav-logo" href="index.html">Dr. Singh, S.K.</a>
+    <a class="back" href="index.html#publications">← All publications</a>
+  </nav>
+  <main id="paper"></main>
+  <div class="toast" role="status"></div>
+
+  <script>
+    // One entry per paper, keyed by DOI. Fill only with content taken from the paper itself.
+    // ga: path to a graphical abstract image (e.g. "papers/ga-06.png"), or "" if none yet.
+    const PAPERS = {
+      '10.1016/j.apenergy.2025.126454': {
+        badge: 'SCIE Q1', cls: 'q1',
+        title: 'Sustainable Food Waste-to-Bioenergy Supply Chain with Rate of Return under Triple Bottom Line Approach',
+        meta: 'Applied Energy (Elsevier), 2025, Vol. 399, 126454 · I.F. 12.2',
+        ga: '',
+        problem: [
+          'How to design a food waste-to-bioenergy supply chain that balances economic, environmental and social performance (the triple bottom line), and how to raise the rate at which food waste is returned for conversion into bioenergy.'
+        ],
+        math: [
+          'Multi-objective mixed integer linear programming (MOMILP) model of the food waste-to-bioenergy supply chain.',
+          'Solved with multi-objective particle swarm optimization (MOPSO).',
+          'An incentive-based food waste collection policy built into the model.',
+          'Several food waste availability scenarios tested.',
+          'Life cycle assessment used to measure environmental and social impacts.'
+        ],
+        findings: [
+          'An incentive at an optimal acquisition cost of $3.4 raises the food waste rate of return by 96.7%.',
+          'Procuring secondary feedstock lowers supply chain risk, but raises total cost by 17.12%, environmental impact by 3.92% and social impact by 16.67%.'
+        ],
+        conclusions: [
+          'A well-priced incentive for food waste collection sharply increases the food waste available for bioenergy, while relying on secondary feedstock trades lower supply risk for higher cost and higher environmental and social impact.'
+        ]
+      },
+      '10.3390/math11010124': {
+        badge: 'SCIE Q1', cls: 'q1',
+        title: 'Supply Chain Management of E-Waste for End-of-Life Electronic Products with Reverse Logistics',
+        meta: 'Mathematics (MDPI), 2023, Vol. 11, 124 · I.F. 2.3',
+        ga: '',
+        problem: [
+          'How to manage e-waste from end-of-life electronic products across multiple products, manufacturers and retailers, using reverse logistics to recover value and lower total supply chain cost.'
+        ],
+        math: [
+          'Mathematical model for multiple electronic products, multiple manufacturers and multiple retailers.',
+          'End-of-life products go to return processors for testing, sorting and disassembly.',
+          'Repairable parts go to repair units, recyclable parts go to recycling units, and the remaining material is sold as raw material to a secondary manufacturer.',
+          'Solved with a fixed point iteration technique, followed by a numerical example and sensitivity analysis.'
+        ],
+        findings: [
+          'The numerical example and sensitivity analysis show that the total cost of the supply chain falls under the proposed e-waste nullification strategy.'
+        ],
+        conclusions: [
+          'The e-waste nullification strategy is a useful tool for managers pursuing long-term sustainability.'
+        ]
+      }
+    };
+
+    const esc = (t) => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const doi = new URLSearchParams(location.search).get('doi') || '';
+    const p = PAPERS[doi];
+    const main = document.getElementById('paper');
+    if (!p) {
+      main.innerHTML = '<div class="missing"><h1>Details coming soon</h1><p class="meta">This paper\'s page isn\'t ready yet.</p><div class="actions" style="justify-content:center"><a class="btn primary" href="index.html#publications">Back to publications</a></div></div>';
+    } else {
+      document.title = p.title + ' · Dr. Shubham Kumar Singh';
+      const list = (items, cls) => '<div class="panel' + (cls ? ' ' + cls : '') + '"><ul>' + items.map(i => '<li>' + esc(i) + '</li>').join('') + '</ul></div>';
+      const para = (items) => '<div class="panel">' + items.map(i => '<p>' + esc(i) + '</p>').join('') + '</div>';
+      const ga = p.ga
+        ? '<div class="panel ga"><img src="' + esc(p.ga) + '" alt="Graphical abstract: ' + esc(p.title) + '"/></div>'
+        : '<div class="panel"><div class="placeholder">The graphical abstract will be added soon.</div></div>';
+      main.innerHTML =
+        '<div class="hero">' +
+          '<div class="hero-top"><span class="kicker">Research paper</span><span class="badge ' + p.cls + '">' + esc(p.badge) + '</span></div>' +
+          '<h1>' + esc(p.title) + '</h1>' +
+          '<p class="meta">' + esc(p.meta) + '</p>' +
+          '<div class="actions"><a class="btn primary" href="https://doi.org/' + esc(doi) + '" target="_blank" rel="noopener">Read paper (DOI)</a><button type="button" class="btn" id="cite">Cite</button></div>' +
+        '</div>' +
+        '<div class="toc"><a href="#ga">01 Graphical Abstract</a><a href="#problem">02 Problem</a><a href="#math">03 Mathematics</a><a href="#findings">04 Findings</a><a href="#conclusions">05 Conclusions</a></div>' +
+        '<section id="ga"><div class="label">01 — Graphical Abstract</div>' + ga + '</section>' +
+        '<section id="problem"><div class="label">02 — Problem</div>' + para(p.problem) + '</section>' +
+        '<section id="math"><div class="label">03 — Mathematics</div>' + list(p.math) + '</section>' +
+        '<section id="findings"><div class="label">04 — Findings</div>' + list(p.findings, 'findings') + '</section>' +
+        '<section id="conclusions"><div class="label">05 — Conclusions</div>' + para(p.conclusions) + '</section>' +
+        '<p class="source">Summarised from the published abstract. For full details, see the paper at <a href="https://doi.org/' + esc(doi) + '" target="_blank" rel="noopener">doi.org/' + esc(doi) + '</a>.</p>';
+
+      const toast = document.querySelector('.toast');
+      document.getElementById('cite').addEventListener('click', async () => {
+        let text = p.title + '. ' + p.meta.split(' · I.F.')[0] + '. https://doi.org/' + doi;
+        try {
+          const r = await fetch('https://doi.org/' + doi, { headers: { Accept: 'text/x-bibliography; style=apa; locale=en-US' } });
+          if (r.ok) { const t = (await r.text()).trim(); if (t) text = t; }
+        } catch (e) {}
+        let ok = false;
+        try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
+          const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+          document.body.appendChild(ta); ta.select(); try { ok = document.execCommand('copy'); } catch (e2) {} ta.remove();
+        }
+        toast.textContent = ok ? 'Citation copied to clipboard' : 'Could not copy citation';
+        toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2600);
+      });
+    }
+  </script>
+</body>
+</html>
