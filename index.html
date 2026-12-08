@@ -305,6 +305,40 @@
     .pub-badge.q1 { color: var(--cyan); border-color: var(--cyan); background: var(--cyan-dim); }
     .pub-badge.q2 { color: var(--gold); border-color: var(--gold); background: var(--gold-dim); }
     .pub-badge.book { color: var(--muted); border-color: var(--muted); }
+    /* Hover car: an original luxury-sedan drawing drives along the top edge, then drifts round the ribbon */
+    .pub-car { display: none; }
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      .pub-car {
+        display: block; position: absolute; left: 8px; top: -37px; width: 130px; height: 39px;
+        z-index: 6; pointer-events: none; opacity: 0; transform-origin: 50% 50%;
+      }
+      .pub-car svg { display: block; width: 100%; height: 100%; overflow: visible; }
+      .pub-item:hover .pub-car { animation: pubCarRun 2.8s cubic-bezier(0.45, 0.05, 0.35, 1) forwards; }
+      .pub-item:hover .pub-car .wheel { animation: pubCarWheel 0.35s linear 7; }
+      .pub-item:hover .pub-car .smoke { animation: pubCarSmoke 2.8s ease-out forwards; }
+    }
+    .pub-car .wheel { transform-box: fill-box; transform-origin: 50% 50%; }
+    .pub-car .smoke { opacity: 0; transform-box: fill-box; transform-origin: 50% 50%; }
+    @keyframes pubCarRun {
+      0%   { left: 8px; top: -37px; transform: rotate(0deg); opacity: 0; }
+      6%   { opacity: 1; }
+      55%  { left: calc(100% - 230px); top: -37px; transform: rotate(0deg); }
+      70%  { left: calc(100% - 120px); top: -36px; transform: rotate(14deg); }
+      82%  { left: calc(100% - 50px); top: -6px; transform: rotate(70deg); }
+      92%  { left: calc(100% - 35px); top: 40px; transform: rotate(104deg); }
+      100% { left: calc(100% - 35px); top: 52px; transform: rotate(90deg); opacity: 1; }
+    }
+    @keyframes pubCarWheel { to { transform: rotate(360deg); } }
+    @keyframes pubCarSmoke {
+      0%, 58% { opacity: 0; transform: scale(0.4); }
+      72% { opacity: 0.75; transform: scale(1); }
+      100% { opacity: 0; transform: scale(1.9) translate(-10px, -4px); }
+    }
+    .pub-item:nth-child(5n+1) { --car: #0d0f14; }  /* Black Sapphire Metallic */
+    .pub-item:nth-child(5n+2) { --car: #131c30; }  /* Carbon Black Metallic, deep blue-black */
+    .pub-item:nth-child(5n+3) { --car: #5a5f66; }  /* Oxide Grey Metallic */
+    .pub-item:nth-child(5n+4) { --car: #8e9399; }  /* Brooklyn Grey Metallic */
+    .pub-item:nth-child(5n+5) { --car: #3d4249; }  /* Sophisto Grey */
     /* ribbon form */
     .pub-badge {
       position: absolute; top: 0.6rem; right: -10px;
@@ -1160,6 +1194,31 @@
         entries.forEach(e => e.target.classList.toggle('row-in', e.isIntersecting));
       }, { threshold: 0.12 });
       document.querySelectorAll('#publications .pub-item').forEach(el => rowObs.observe(el));
+      // Hover car (drawn here, no logos): one copy per paper card
+      const carBody = 'M6,50 C6,42 13,38 26,36 L62,33 C75,24 93,13 113,12 L150,12 C167,12 179,20 191,30 L219,34 C229,36 235,40 235,48 L235,53 C235,56 233,58 230,58 L9,58 C6,58 5,56 5,54 Z';
+      const carWheel = (cx) => '<g class="wheel"><circle cx="' + cx + '" cy="57" r="13" fill="#111418"/><circle cx="' + cx + '" cy="57" r="8.5" fill="#b8c0c9"/>' +
+        [0, 36, 72, 108, 144].map(a => '<rect x="' + (cx - 0.9) + '" y="49" width="1.8" height="16" fill="#5d6670" transform="rotate(' + a + ' ' + cx + ' 57)"/>').join('') +
+        '<circle cx="' + cx + '" cy="57" r="2.4" fill="#2a3038"/></g>';
+      const carSVG = '<svg viewBox="0 0 240 72" aria-hidden="true">' +
+        '<defs><linearGradient id="carShine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".35" stop-color="#fff" stop-opacity=".08"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient>' +
+        '<linearGradient id="carGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5c7590"/><stop offset=".5" stop-color="#1b2533"/><stop offset="1" stop-color="#0c1118"/></linearGradient></defs>' +
+        '<ellipse cx="122" cy="68" rx="112" ry="4" fill="#0e2340" opacity=".22"/>' +
+        '<g class="smoke"><circle cx="30" cy="62" r="9" fill="#cfd6df"/><circle cx="16" cy="58" r="7" fill="#dfe4ea"/><circle cx="40" cy="56" r="6" fill="#e9edf2"/></g>' +
+        '<path d="' + carBody + '" fill="var(--car, #0d0f14)"/>' +
+        '<path d="' + carBody + '" fill="url(#carShine)"/>' +
+        '<path d="M70,33 C81,25 95,18 112,17 L128,17 L128,33 Z M132,17 L150,17 C163,17 173,23 183,31 L132,33 Z" fill="url(#carGlass)" stroke="#d5dbe2" stroke-width="1.1"/>' +
+        '<path d="M14,44 H226" stroke="#ffffff" stroke-opacity=".28" stroke-width="1"/>' +
+        '<path d="M130,34 V54 M88,34 C86,42 86,48 88,54" stroke="#000" stroke-opacity=".3" stroke-width=".8" fill="none"/>' +
+        '<rect x="222" y="40" width="12" height="4" rx="2" fill="#eaf5ff"/><rect x="5" y="41" width="10" height="4" rx="2" fill="#c3232c"/>' +
+        '<path d="M34,58 a18,18 0 0 1 36,0 Z M178,58 a18,18 0 0 1 36,0 Z" fill="#05070a"/>' +
+        carWheel(52) + carWheel(196) +
+        '</svg>';
+      document.querySelectorAll('#publications .pub-item').forEach(el => {
+        const car = document.createElement('div');
+        car.className = 'pub-car';
+        car.innerHTML = carSVG;
+        el.appendChild(car);
+      });
     } catch(e) {
       document.body.classList.remove('js-loaded');
     }
