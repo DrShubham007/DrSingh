@@ -68,6 +68,9 @@
       main { padding: 100px 1rem 4rem; }
       .hero { padding: 1.6rem 1.3rem 1.4rem; }
       .panel { padding: 1.2rem 1.2rem; }
+      .ga { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      .ga img { width: 680px; max-width: none; }
+      .ga::after { content: 'Swipe to see the full figure →'; display: block; margin-top: 0.6rem; font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); position: sticky; left: 0; }
     }
   </style>
 </head>
@@ -81,8 +84,41 @@
 
   <script>
     // One entry per paper, keyed by DOI. Fill only with content taken from the paper itself.
+    // source: where the summary comes from (defaults to the published abstract).
     // ga: path to a graphical abstract image (e.g. "papers/ga-06.png"), or "" if none yet.
     const PAPERS = {
+      '10.1002/bse.70710': {
+        badge: 'SSCI Q1', cls: 'q1',
+        title: 'Designing a Sustainable Green Hydrogen Supply Chain Network: Multiobjective Optimization with AI-Assisted Smart Inspection and Public Engagement Strategies',
+        meta: 'Business Strategy and the Environment (Wiley), 2026, pp. 1–28 · I.F. 13.3',
+        ga: 'papers/ga-01.svg',
+        source: 'Summarised from the full paper.',
+        problem: [
+          'Reaching net-zero emissions needs low-carbon energy such as green hydrogen, but using it at scale requires a full supply chain for production, storage, transportation and distribution. That chain has to balance profit, carbon emissions and social impact (the triple bottom line), while coping with uncertain solar output, contaminated hydrogen, carbon taxes and low public awareness of green hydrogen.',
+          'The paper designs a solar-based green hydrogen supply chain network with six echelons: solar plants, waste-water treatment zones, integrated green hydrogen production plants, storage and distribution centres, oxygen demand centres and green hydrogen demand zones. Solar electricity and treated waste water (instead of fresh water) feed electrolysis at the plants. Hydrogen travels by tube-trailer trucks to storage and distribution centres and on to customers, and the by-product oxygen goes to oxygen demand centres.'
+        ],
+        math: [
+          'Three objectives: maximise total profit, minimise carbon emissions, and maximise the life-cycle-assessment-based social impact (employment, economic development, and worker health and safety, min–max normalised with equal weights).',
+          'Variable production rate electrolysis, with the share of contaminated hydrogen modelled by four probability distributions: uniform, beta, triangular and double triangular.',
+          'AI-assisted autonomation inspection and purification of impure hydrogen, represented through inspection and training cost parameters.',
+          'Demand responds to price and public awareness: D = β × (F − μS) × ω√A × ϱ/(1 + ϱ), where S is the selling price, A the public awareness investment, ω the awareness effectiveness and ϱ the number of campaigns.',
+          'Green technology investment G = ν(1 − e^(−n·GI)) to cut emissions, and a carbon tax on all supply chain operations.',
+          'Solved with the augmented ε-constraint method (AUGMECON), with the ε bounds set by lexicographic optimisation, giving a set of Pareto-optimal solutions.',
+          'Numerical example: 2 solar plants, 2 waste-water sources, 2 production plants, 2 storage and distribution centres, 4 hydrogen demand zones and 3 oxygen demand centres.'
+        ],
+        findings: [
+          'Electricity cost at the solar plants is the most sensitive parameter: halving it raises profit by over 21%, and a 50% increase cuts profit by 21.95%.',
+          'High public awareness leads to greater adoption of green hydrogen even at lower investment levels. With high awareness efficiency, firms can spend less on awareness and charge higher prices.',
+          'With uniformly distributed contamination, the optimal design earns a total profit of $4.70 × 10¹⁰ with 6.73 × 10⁷ kg CO₂ of emissions, a selling price of $93/kg and an awareness investment of $0.88/kg. Across the four distributions, profit ranges from $4.44 × 10¹⁰ to $4.70 × 10¹⁰.',
+          'Cutting production emissions by 50% changes profit by only 0.064%, and installation costs for solar plants and production plants are the least sensitive costs.',
+          'Variable production rates are more effective than constant rates, because they adjust to renewable energy availability, demand uncertainty and cost changes.'
+        ],
+        conclusions: [
+          'Integrating strategic and operational decisions in one triple-bottom-line model lets a green hydrogen supply chain balance profit, emissions and social impact, and sets its facility locations, material flows and product quality standards.',
+          'Managers should enter the market with a lower selling price and stronger public awareness campaigns, then reduce awareness spending and raise prices as awareness grows. Investing in public awareness and green technology both improves profit and speeds up public acceptance of green hydrogen.',
+          'The results support policy tools such as carbon tax pricing, public awareness investment and financing for smart technologies. Future work could add hybrid renewable energy sources, hydrogen pipelines, resilience to disruptions and explicit AI algorithms for inspection.'
+        ]
+      },
       '10.1016/j.apenergy.2025.126454': {
         badge: 'SCIE Q1', cls: 'q1',
         title: 'Sustainable Food Waste-to-Bioenergy Supply Chain with Rate of Return under Triple Bottom Line Approach',
@@ -155,7 +191,7 @@
         '<section id="math"><div class="label">03 — Mathematics</div>' + list(p.math) + '</section>' +
         '<section id="findings"><div class="label">04 — Findings</div>' + list(p.findings, 'findings') + '</section>' +
         '<section id="conclusions"><div class="label">05 — Conclusions</div>' + para(p.conclusions) + '</section>' +
-        '<p class="source">Summarised from the published abstract. For full details, see the paper at <a href="https://doi.org/' + esc(doi) + '" target="_blank" rel="noopener">doi.org/' + esc(doi) + '</a>.</p>';
+        '<p class="source">' + esc(p.source || 'Summarised from the published abstract.') + ' For full details, see the paper at <a href="https://doi.org/' + esc(doi) + '" target="_blank" rel="noopener">doi.org/' + esc(doi) + '</a>.</p>';
 
       const toast = document.querySelector('.toast');
       document.getElementById('cite').addEventListener('click', async () => {
