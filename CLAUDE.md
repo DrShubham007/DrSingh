@@ -29,6 +29,9 @@ Pushing to `main` republishes the site in about a minute. Browsers cache the old
 - Current impact factors the owner supplied: Journal of Industrial Information Integration 11.2; Journal of Cleaner Production 10.7; Applied Energy 12.2; Sustainable Production and Consumption 9.2; Mathematics 2.3; Results in Engineering 9.4; Cleaner Engineering and Technology 7.3; Sustainable Futures 6.7; Journal of Energy Storage 10.7; Business Strategy and the Environment 13.3.
 - Excluded by the owner: book chapters, Discover Sustainability (SpringerNature), Process Integration and Optimization for Sustainability (SpringerNature).
 
+## Scopus numbers
+The Citations and h-index on the About me card are updated every Monday by `.github/workflows/scopus-stats.yml`, which runs `scripts/update_scopus_stats.py` (Scopus author ID 57208179791) and commits to `main` if they changed. It needs the repository secret `SCOPUS_API_KEY` (an Elsevier API key). Don't edit those two numbers by hand; run the workflow from the Actions tab instead.
+
 ## Contact
 Email addresses are written into the page by JavaScript (a small script near the end of the file) so Cloudflare's email protection doesn't replace them with "[email protected]". Do not turn them back into plain `mailto:` links in the HTML.
 
