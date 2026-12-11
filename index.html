@@ -653,6 +653,9 @@
       .fp-offset { padding-top: 2rem; }
       .fp-tall { min-height: 300px; } .fp-mid, .fp-short { min-height: 200px; }
       .fp-pubs { min-height: 360px; } .fp-skills { min-height: 280px; }
+      /* One column: About me card right after the headline, before Research areas */
+      .fp-grid > div:first-child { display: contents; }
+      .fp-intro { order: 1; } .fp-feature { order: 2; } .fp-masonry { order: 3; }
     }
     @media (max-width: 600px) {
       .fp-masonry { grid-template-columns: 1fr; } .fp-offset { padding-top: 0; }
