@@ -653,6 +653,9 @@
       .fp-offset { padding-top: 2rem; }
       .fp-tall { min-height: 300px; } .fp-mid, .fp-short { min-height: 200px; }
       .fp-pubs { min-height: 360px; } .fp-skills { min-height: 280px; }
+      /* One column: About me card right after the headline, before Research areas */
+      .fp-grid > div:first-child { display: contents; }
+      .fp-intro { order: 1; } .fp-feature { order: 2; } .fp-masonry { order: 3; }
     }
     @media (max-width: 600px) {
       .fp-masonry { grid-template-columns: 1fr; } .fp-offset { padding-top: 0; }
@@ -758,7 +761,7 @@
     <ul class="nav-links">
       <li><a href="about.html">About</a></li>
       <li><a href="#research">Research</a></li>
-      <li><a href="#publications">Publications</a></li>
+      <li><a href="publications.html">Publications</a></li>
       <li><a href="about.html#skills">Skills</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -935,7 +938,7 @@
               </svg></div><div class="fp-label">Expertise</div><h3>Skills</h3></a>
           </div>
           <div class="fp-col fp-offset">
-            <a class="fp-t fp-mid fp-pubs" href="#publications"><div class="fp-stack" aria-hidden="true"><img src="papers/ga-03.svg" alt=""><img src="papers/ga-02.svg" alt=""><img src="papers/ga-01.svg" alt=""></div><div class="fp-num">15+</div><div class="fp-label" style="margin-top:1rem">Peer-reviewed</div><h3>Publications</h3></a>
+            <a class="fp-t fp-mid fp-pubs" href="publications.html"><div class="fp-stack" aria-hidden="true"><img src="papers/ga-03.svg" alt=""><img src="papers/ga-02.svg" alt=""><img src="papers/ga-01.svg" alt=""></div><div class="fp-num">15+</div><div class="fp-label" style="margin-top:1rem">Peer-reviewed</div><h3>Publications</h3></a>
             <div class="fp-t fp-mid fp-contact">
               <a class="fp-cover" href="#contact" aria-label="Contact"></a>
               <div class="fp-ids">
@@ -956,7 +959,7 @@
         </div>
         <div class="fp-photo"><img src="papers/yonsei-underwood.jpg" alt="Underwood Hall, Yonsei University, Seoul" loading="lazy"></div>
         <div class="fp-stats">
-          <div><b>426</b><span>Citations</span></div>
+          <div><b>432</b><span>Citations</span></div>
           <div><b>9</b><span>h-index</span></div>
           <small class="fp-verified">&#10003; Verified by Scopus</small>
         </div>
@@ -1142,40 +1145,6 @@
           <a class="pub-btn primary" href="https://doi.org/10.3390/math11010124" target="_blank" rel="noopener">Read paper (DOI)</a>
           <button type="button" class="pub-btn pub-cite">Cite</button>
             <a class="pub-btn pub-details" href="paper.html?doi=10.3390/math11010124">Paper details →</a>
-        </div>
-      </div>
-
-      <div class="pub-item" data-doi="10.1016/j.rineng.2025.105917">
-        <div class="pub-flip">
-          <div class="pub-flip-inner">
-            <div class="pub-face pub-front">
-              <div class="pub-top"><span class="pub-num">09</span><span class="pub-badge q2">ESCI Q1</span></div>
-              <h3><a href="https://doi.org/10.1016/j.rineng.2025.105917" target="_blank" rel="noopener" class="pub-link">A Sustainable Production Model for Solid-State Batteries with Advertisement-based Demand and System Reliability Insights</a></h3>
-              <p class="pub-meta">Results in Engineering (Elsevier), 2025, Vol. 27, 105917 · I.F. 9.4</p>
-            </div>
-          </div>
-        </div>
-        <div class="pub-actions">
-          <a class="pub-btn primary" href="https://doi.org/10.1016/j.rineng.2025.105917" target="_blank" rel="noopener">Read paper (DOI)</a>
-          <button type="button" class="pub-btn pub-cite">Cite</button>
-          <a class="pub-btn pub-details" href="paper.html?doi=10.1016/j.rineng.2025.105917">Paper details →</a>
-        </div>
-      </div>
-
-      <div class="pub-item" data-doi="10.1016/j.sftr.2025.100490">
-        <div class="pub-flip">
-          <div class="pub-flip-inner">
-            <div class="pub-face pub-front">
-              <div class="pub-top"><span class="pub-num">10</span><span class="pub-badge q2">ESCI Q1</span></div>
-              <h3><a href="https://doi.org/10.1016/j.sftr.2025.100490" target="_blank" rel="noopener" class="pub-link">Sustainability of Electronic Product Manufacturing through E-Waste Management and Reverse Logistics</a></h3>
-              <p class="pub-meta">Sustainable Futures (Elsevier), 2025, Vol. 9, 100490 · I.F. 6.7</p>
-            </div>
-          </div>
-        </div>
-        <div class="pub-actions">
-          <a class="pub-btn primary" href="https://doi.org/10.1016/j.sftr.2025.100490" target="_blank" rel="noopener">Read paper (DOI)</a>
-          <button type="button" class="pub-btn pub-cite">Cite</button>
-          <a class="pub-btn pub-details" href="paper.html?doi=10.1016/j.sftr.2025.100490">Paper details →</a>
         </div>
       </div>
 
