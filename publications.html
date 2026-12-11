@@ -761,6 +761,28 @@
       .all-pubs li { grid-template-columns: 2.2rem 1fr; padding: 1rem; }
       .all-pubs .pub-btn { grid-column: 2; justify-self: start; }
     }
+    /* Publications page: list on the left, per-year chart on the right */
+    .pubs-layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 2.5rem; align-items: start; }
+    .pubs-layout .all-pubs { max-width: none; }
+    .year-chart { position: sticky; top: 100px; background: #fff; border: 1px solid var(--rule); border-radius: 10px; padding: 1.4rem 1.4rem 1.1rem; }
+    .year-chart h3 { font-family: 'DM Mono', monospace; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cyan); font-weight: 500; margin-bottom: 1rem; }
+    .yc-plot { display: flex; align-items: flex-end; gap: 1rem; height: 220px; border-bottom: 1px solid var(--rule); padding-top: 1.6rem; }
+    .yc-col { flex: 1; height: 100%; display: flex; flex-direction: column; }
+    .yc-track { flex: 1; display: flex; align-items: flex-end; }
+    .yc-bar { position: relative; width: 100%; height: var(--h); background: var(--gold); border-radius: 4px 4px 0 0; transform-origin: bottom; }
+    .yc-val { position: absolute; top: -1.5rem; left: 0; right: 0; text-align: center; font-family: 'DM Mono', monospace; font-size: 0.9rem; color: #0b1f3a; font-weight: 500; }
+    .yc-year { font-family: 'DM Mono', monospace; font-size: 0.75rem; color: var(--muted); text-align: center; padding-top: 0.45rem; height: 0; overflow: visible; }
+    .yc-note { margin-top: 2rem; font-size: 0.95rem; font-style: italic; color: var(--muted); }
+    @keyframes ycGrow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+    @keyframes ycFade { from { opacity: 0; } to { opacity: 1; } }
+    .year-chart.chart-play .yc-bar { animation: ycGrow 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--d) both; }
+    .year-chart.chart-play .yc-val { animation: ycFade 0.4s ease calc(var(--d) + 0.7s) both; }
+    @media (prefers-reduced-motion: reduce) { .year-chart.chart-play .yc-bar, .year-chart.chart-play .yc-val { animation: none; } }
+    @media (max-width: 1000px) {
+      .pubs-layout { grid-template-columns: 1fr; gap: 1.5rem; }
+      .year-chart { position: static; order: -1; max-width: 520px; }
+      .yc-plot { height: 170px; }
+    }
   </style>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
@@ -782,7 +804,8 @@
   <section id="publications">
     <div class="section-label sl-navy">All Publications</div>
     <h2 class="section-title fade-in">17 research papers</h2>
-    <ol class="all-pubs fade-in">
+    <div class="pubs-layout">
+    <ol class="all-pubs">
       <li>
         <span class="pub-num">01</span>
         <div><h3>Designing a Sustainable Green Hydrogen Supply Chain Network: Multiobjective Optimization with AI-Assisted Smart Inspection and Public Engagement Strategies</h3><p class="pub-journal">Business Strategy and the Environment (Wiley), 2026</p></div>
@@ -869,6 +892,17 @@
         <a class="pub-btn primary" href="https://doi.org/10.2174/9798898811891125010014" target="_blank" rel="noopener">Read paper (DOI)</a>
       </li>
     </ol>
+      <aside class="year-chart fade-in" aria-label="Publications per year">
+        <h3>Publications per year</h3>
+        <div class="yc-plot">
+          <div class="yc-col"><div class="yc-track"><div class="yc-bar" style="--h:25.0%;--d:0.00s"><span class="yc-val">2</span></div></div><div class="yc-year">2023</div></div>
+          <div class="yc-col"><div class="yc-track"><div class="yc-bar" style="--h:25.0%;--d:0.15s"><span class="yc-val">2</span></div></div><div class="yc-year">2024</div></div>
+          <div class="yc-col"><div class="yc-track"><div class="yc-bar" style="--h:100.0%;--d:0.30s"><span class="yc-val">8</span></div></div><div class="yc-year">2025</div></div>
+          <div class="yc-col"><div class="yc-track"><div class="yc-bar" style="--h:62.5%;--d:0.45s"><span class="yc-val">5</span></div></div><div class="yc-year">2026</div></div>
+        </div>
+        <p class="yc-note">17 papers, 2023–2026</p>
+      </aside>
+    </div>
   </section>
 
 
@@ -920,6 +954,17 @@
         window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
         window.addEventListener('resize', update);
         update();
+      }
+    } catch(e) {}
+    // Per-year chart: bars grow each time it comes into view
+    try {
+      const chart = document.querySelector('.year-chart');
+      if (chart && 'IntersectionObserver' in window) {
+        new IntersectionObserver((entries) => {
+          entries.forEach(e => {
+            if (e.isIntersecting) { chart.classList.remove('chart-play'); void chart.offsetWidth; chart.classList.add('chart-play'); }
+          });
+        }, { threshold: 0.4 }).observe(chart);
       }
     } catch(e) {}
   </script>
