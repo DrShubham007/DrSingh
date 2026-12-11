@@ -940,7 +940,10 @@
           const vh = window.innerHeight;
           pages.forEach(s => {
             const top = s.getBoundingClientRect().top;
-            let p = (vh - top) / (vh * 0.8);
+            // The page can only scroll so far, so the last sections finish their motion by the bottom of the page
+            const lowestTop = s.offsetTop - (document.documentElement.scrollHeight - vh);
+            const travel = Math.max(1, Math.min(vh * 0.8, vh - lowestTop));
+            let p = (vh - top) / travel;
             p = Math.min(1, Math.max(0, p));
             if (p >= 1) { s.style.transform = ''; return; }
             const ease = 1 - Math.pow(1 - p, 2);
