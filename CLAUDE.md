@@ -1,6 +1,6 @@
 # Dr. Shubham Kumar Singh: portfolio website
 
-Single-file static site (`index.html`: HTML, CSS and JS inline; `about.html` is the About me page, opened from the front-page About me card and the About and Skills links; it holds About, Technical Skills, Academic Positions, Grants & Fellowships and Education, which are no longer on the front page), published with GitHub Pages from the `main` branch, root folder.
+Single-file static site (`index.html`: HTML, CSS and JS inline; `about.html` is the About me page, opened from the front-page About me card and the About and Skills links; it holds About, Academic Positions, Education, Technical Skills and Grants & Fellowships, which are no longer on the front page), published with GitHub Pages from the `main` branch, root folder.
 Live: https://drshubham007.github.io/DrSingh/
 Pushing to `main` republishes the site in about a minute. Browsers cache the old page, so check with a hard refresh (Ctrl+Shift+R) or an Incognito window.
 
